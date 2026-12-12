@@ -6,6 +6,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 PACK_DIR = REPO_ROOT / "shops" / "sample-electronics"
 CLOTHING_PACK_DIR = REPO_ROOT / "shops" / "sample-clothing"
 POISONED_PACK_DIR = REPO_ROOT / "tests" / "fixtures" / "poisoned-pack"

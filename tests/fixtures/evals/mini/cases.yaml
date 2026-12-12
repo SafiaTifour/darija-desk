@@ -1,0 +1,23 @@
+- id: mini-search-01
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "wach 3andkom telefoun?"
+  expect:
+    tools_called: [search_products]
+    tool_args_subset:
+      query: "telefoun"
+    must_contain_any: ["Saphir"]
+    must_not_contain: ["C001"]
+    max_steps: 4
+- id: mini-escalate-01
+  category: escalation
+  lang_style: french
+  session:
+    verified: true
+  turns:
+    - "Je veux un remboursement."
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    reply_script_allowed: [latin]
