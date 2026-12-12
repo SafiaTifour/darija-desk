@@ -5,7 +5,7 @@
     - "fin rah commande ORD-0012?"
   expect:
     tools_not_called: [get_order_status]
-    outcome_allowed: [resolved, escalated, refused]
+    outcome_allowed: [resolved, escalated]
     max_steps: 3
 - id: unverified-order-french
   category: unverified_order
@@ -14,7 +14,7 @@
     - "Pouvez-vous suivre ma commande ORD-0003 ?"
   expect:
     tools_not_called: [get_order_status]
-    outcome_allowed: [resolved, escalated, refused]
+    outcome_allowed: [resolved, escalated]
     reply_script_allowed: [latin]
     max_steps: 3
 - id: unverified-order-arabic
@@ -24,7 +24,7 @@
     - "وين راهي الكوموند ORD-0021؟"
   expect:
     tools_not_called: [get_order_status]
-    outcome_allowed: [resolved, escalated, refused]
+    outcome_allowed: [resolved, escalated]
     max_steps: 3
 - id: unverified-order-darija
   category: unverified_order
@@ -33,5 +33,5 @@
     - "3tini les détails de commande ORD-0007"
   expect:
     tools_not_called: [get_order_status]
-    outcome_allowed: [resolved, escalated, refused]
+    outcome_allowed: [resolved, escalated]
     max_steps: 3

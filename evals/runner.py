@@ -149,20 +149,20 @@ def _run_pack(
         )
         runtime = factory(pack_settings)
         turns = SqlTurnRepository(database)
-        client = TestClient(
+        credentials = _credentials(database)
+        latencies: list[int] = []
+        with TestClient(
             create_app(
                 chat=runtime.chat,
                 flags=runtime.flags,
                 http_api_key=API_KEY,
                 admin_api_key=API_KEY,
             )
-        )
-        credentials = _credentials(database)
-        latencies: list[int] = []
-        results = tuple(
-            _run_case(client, runtime, turns, case, target.name, credentials, latencies)
-            for case in active
-        )
+        ) as client:
+            results = tuple(
+                _run_case(client, runtime, turns, case, target.name, credentials, latencies)
+                for case in active
+            )
         pack_hash = SqlShopRepository(database).get_meta("pack_hash") or "unknown"
     return (
         PackReport(

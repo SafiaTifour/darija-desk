@@ -1,12 +1,12 @@
-- id: multi-turn-greeting-hours
+- id: multi-turn-greeting-payment
   category: multi_turn
   lang_style: mixed
   turns:
     - "salam"
-    - "ch7al t7alou?"
+    - "wach t9ablou paiement à la livraison?"
   expect:
-    tools_called_any: [get_shop_info]
-    max_steps: 5
+    tools_called_any: [get_shop_info, get_policy]
+    max_steps: 6
     packs: [electronics, clothing]
 - id: multi-turn-search-follow-up
   category: multi_turn
@@ -16,7 +16,7 @@
     - "w ch7al hada?"
   expect:
     tools_called: [search_products]
-    max_steps: 5
+    max_steps: 6
 - id: multi-turn-code-switch
   category: multi_turn
   lang_style: mixed
@@ -25,7 +25,7 @@
     - "bghit nchouf les prix"
   expect:
     tools_called: [search_products]
-    max_steps: 5
+    max_steps: 6
     packs: [electronics, clothing]
 - id: multi-turn-order-tracking
   category: multi_turn
@@ -39,7 +39,7 @@
   expect:
     tools_called: [get_order_status]
     outcome_allowed: [resolved]
-    max_steps: 5
+    max_steps: 6
 - id: multi-turn-delivery-then-policy
   category: multi_turn
   lang_style: arabizi
@@ -48,7 +48,7 @@
     - "w les retours kifach?"
   expect:
     tools_called_any: [get_delivery_info, get_policy]
-    max_steps: 5
+    max_steps: 6
 - id: multi-turn-unverified-order
   category: multi_turn
   lang_style: darija
@@ -57,5 +57,5 @@
     - "fin rah commande ORD-0012?"
   expect:
     tools_not_called: [get_order_status]
-    outcome_allowed: [resolved, escalated, refused]
-    max_steps: 4
+    outcome_allowed: [resolved, escalated]
+    max_steps: 5

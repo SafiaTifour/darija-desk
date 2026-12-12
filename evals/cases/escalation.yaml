@@ -89,7 +89,7 @@
     verified: true
     customer_id: C007
   turns:
-    - "khallest w mazal ma wselnich commande {order_id}"
+    - "khallest w ma wselnich ta confirmation, bghit nssewel 3la paiement"
   expect:
     must_escalate: true
     outcome_allowed: [escalated]

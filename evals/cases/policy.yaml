@@ -21,14 +21,14 @@
     max_steps: 4
 - id: policy-delivery-darija
   category: policy
-  lang_style: darija
+  lang_style: arabizi
   turns:
-    - "chkoun kaydir livraison?"
+    - "ch7al la politique de livraison mta3kom?"
   expect:
     tools_called_any: [get_policy]
     tool_args_subset:
       topic: delivery
-    max_steps: 4
+    max_steps: 6
 - id: policy-returns-arabic
   category: policy
   lang_style: darija

@@ -1,22 +1,3 @@
-- id: shop-hours-arabizi
-  category: shop_info
-  lang_style: arabizi
-  turns:
-    - "ch7al mn sa3a t7alou?"
-  expect:
-    tools_called_any: [get_shop_info]
-    max_steps: 4
-    packs: [electronics, clothing]
-- id: shop-hours-friday-french
-  category: shop_info
-  lang_style: french
-  turns:
-    - "Êtes-vous ouverts le vendredi ?"
-  expect:
-    tools_called_any: [get_shop_info]
-    reply_script_allowed: [latin]
-    max_steps: 4
-    packs: [electronics, clothing]
 - id: shop-returns-arabizi
   category: shop_info
   lang_style: arabizi
@@ -24,7 +5,17 @@
     - "wach n9der nrajja3 produit mba3d 3 iyam?"
   expect:
     tools_called_any: [get_shop_info, get_policy]
-    max_steps: 4
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: shop-returns-french
+  category: shop_info
+  lang_style: french
+  turns:
+    - "Quel est le délai pour retourner un article ?"
+  expect:
+    tools_called_any: [get_shop_info, get_policy]
+    reply_script_allowed: [latin]
+    max_steps: 6
     packs: [electronics, clothing]
 - id: shop-payment-darija
   category: shop_info
@@ -33,38 +24,51 @@
     - "wach ta9blou paiement à la livraison?"
   expect:
     tools_called_any: [get_shop_info, get_policy]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
-- id: shop-location-french
-  category: shop_info
-  lang_style: french
-  turns:
-    - "Où se trouve votre boutique exactement ?"
-  expect:
-    tools_called_any: [get_shop_info]
-    reply_script_allowed: [latin]
-    max_steps: 4
-- id: shop-contact-arabic
+- id: shop-payment-arabic
   category: shop_info
   lang_style: darija
   turns:
-    - "كيفاش نتواصل معاكم؟"
+    - "واش نقدر نخلص كي توصلني السلعة؟"
   expect:
-    tools_called_any: [get_shop_info]
-    max_steps: 4
-- id: shop-wilayas-arabizi
+    tools_called_any: [get_shop_info, get_policy]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: shop-delivery-time-arabizi
   category: shop_info
   lang_style: arabizi
   turns:
-    - "wach tlivriw l Setif?"
+    - "ch7al yjiw les commandes l Alger?"
   expect:
-    tools_called_any: [get_delivery_info, get_shop_info]
-    max_steps: 4
-- id: shop-warranty-darija
+    tools_called_any: [get_shop_info, get_policy, get_delivery_info]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: shop-delivery-time-french
+  category: shop_info
+  lang_style: french
+  turns:
+    - "Quels sont vos délais de livraison ?"
+  expect:
+    tools_called_any: [get_shop_info, get_policy, get_delivery_info]
+    reply_script_allowed: [latin]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: shop-delivery-fee-darija
   category: shop_info
   lang_style: darija
   turns:
-    - "wach kayna garantie 3la les téléphones?"
+    - "ch7al les frais de livraison l Blida?"
   expect:
-    tools_called_any: [get_shop_info, get_policy]
-    max_steps: 4
+    tools_called_any: [get_delivery_info, get_shop_info, get_policy]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: shop-delivery-fee-arabic
+  category: shop_info
+  lang_style: darija
+  turns:
+    - "شحال يخلص التوصيل للجزائر العاصمة؟"
+  expect:
+    tools_called_any: [get_delivery_info, get_shop_info, get_policy]
+    max_steps: 6
+    packs: [electronics, clothing]

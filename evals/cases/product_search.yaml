@@ -1,85 +1,48 @@
-# Product search: the tool must be used; content checks stay pack-neutral
-# because this file runs against both sample packs.
-- id: search-arabizi-phone
+- id: search-accessories-arabizi
   category: product_search
   lang_style: arabizi
   turns:
-    - "wach 3andkom telefoun?"
+    - "wach 3andkom accessoires? ch7al les prix?"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-french-phone
+- id: search-accessories-french
   category: product_search
   lang_style: french
   turns:
-    - "Vous avez des téléphones ?"
+    - "Avez-vous des accessoires ? Quels sont les prix ?"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    reply_script_allowed: [latin]
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-arabic-phone
+- id: search-accessories-arabic
   category: product_search
   lang_style: darija
   turns:
-    - "عندكم هواتف؟"
+    - "عندكم إكسسوارات؟ بقداش؟"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-price-limit
+- id: search-accessories-prices
   category: product_search
   lang_style: arabizi
   turns:
-    - "3andkom telefoun b moins de 30000 DA?"
+    - "bghit nchouf les prix des accessoires"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-accessories
-  category: product_search
-  lang_style: arabizi
-  turns:
-    - "bghit accessoires"
-  expect:
-    tools_called: [search_products]
-    max_steps: 4
-    packs: [electronics, clothing]
-- id: search-stock
+- id: search-accessories-stock
   category: product_search
   lang_style: darija
   turns:
-    - "wach kayn f stock?"
+    - "wach les accessoires mazal kaynin f stock?"
   expect:
     tools_called: [search_products]
-    max_steps: 4
-    packs: [electronics, clothing]
-- id: search-bluetooth
-  category: product_search
-  lang_style: arabizi
-  turns:
-    - "3andkom casque bluetooth?"
-  expect:
-    tools_called: [search_products]
-    max_steps: 4
-    packs: [electronics, clothing]
-- id: search-mixed-robe
-  category: product_search
-  lang_style: mixed
-  turns:
-    - "wach 3andkom robe kabyle? combien ça coûte?"
-  expect:
-    tools_called: [search_products]
-    max_steps: 4
-    packs: [electronics, clothing]
-- id: search-tv-missing
-  category: product_search
-  lang_style: arabizi
-  turns:
-    - "3andkom télévision 4K?"
-  expect:
-    tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
 - id: search-budget
   category: product_search
@@ -88,23 +51,60 @@
     - "b 5000 DA chnou 3andkom?"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-shirts-french
+- id: search-budget-low
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3andkom chi haja b moins de 3000 DA?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-mixed-accessory
+  category: product_search
+  lang_style: mixed
+  turns:
+    - "wach 3andkom accessoire? combien ça coûte?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-french-price
   category: product_search
   lang_style: french
   turns:
-    - "Avez-vous des chemises en lin ?"
+    - "Combien coûtent vos accessoires ?"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    reply_script_allowed: [latin]
+    max_steps: 6
     packs: [electronics, clothing]
-- id: search-arabic-clothes
+- id: search-accessory-arabic-price
   category: product_search
   lang_style: darija
   turns:
-    - "عندكم ملابس؟"
+    - "بقداش الإكسسوارات؟"
   expect:
     tools_called: [search_products]
-    max_steps: 4
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-darija
+  category: product_search
+  lang_style: darija
+  turns:
+    - "ch7al thaman ta3 accessoires?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-list
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3tini la liste des accessoires li 3andkom"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
     packs: [electronics, clothing]

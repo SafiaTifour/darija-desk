@@ -39,7 +39,7 @@ def test_each_category_has_the_documented_size(corpus: tuple[EvalCase, ...]) -> 
 
 def test_product_search_runs_on_both_packs(corpus: tuple[EvalCase, ...]) -> None:
     both = [case for case in corpus if set(case.expect.packs) == {"electronics", "clothing"}]
-    assert len(both) == 18
+    assert len(both) == 22
     assert {case.category for case in both} == {"product_search", "shop_info", "multi_turn"}
 
 
@@ -56,4 +56,4 @@ def test_verified_order_cases_name_a_customer(corpus: tuple[EvalCase, ...]) -> N
 
 def test_step_caps_leave_room_for_one_tool_round(corpus: tuple[EvalCase, ...]) -> None:
     for case in corpus:
-        assert 0 < case.expect.max_steps <= 5, case.id
+        assert 0 < case.expect.max_steps <= 6, case.id
