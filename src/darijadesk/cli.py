@@ -106,3 +106,37 @@ def purge(
         f"{report.messages} messages, {report.turns} turns, {report.handoffs} handoffs, "
         f"{report.sessions} sessions, {report.processed_updates} updates"
     )
+
+
+@app.command("serve")
+def serve(
+    host: Annotated[str | None, typer.Option("--host", help="Bind address.")] = None,
+    port: Annotated[int | None, typer.Option("--port", help="Bind port.")] = None,
+    database: DatabaseOption = None,
+) -> None:
+    """Run the HTTP API with uvicorn."""
+    import uvicorn
+
+    from darijadesk.adapters.channels.http_api import create_app
+    from darijadesk.composition import build_runtime
+    from darijadesk.observability.logging import configure_logging
+
+    settings = Settings()
+    if not settings.llm_api_key.get_secret_value():
+        typer.echo("LLM_API_KEY is not set", err=True)
+        raise typer.Exit(code=1)
+    if database is not None:
+        settings.database_path = database
+    if not settings.http_api_key.get_secret_value():
+        typer.echo("warning: HTTP_API_KEY is empty; /chat rejects every request", err=True)
+    if not settings.admin_api_key.get_secret_value():
+        typer.echo("warning: ADMIN_API_KEY is empty; admin endpoints reject everything", err=True)
+    configure_logging()
+    runtime = build_runtime(settings)
+    api = create_app(
+        chat=runtime.chat,
+        flags=runtime.flags,
+        http_api_key=settings.http_api_key.get_secret_value(),
+        admin_api_key=settings.admin_api_key.get_secret_value(),
+    )
+    uvicorn.run(api, host=host or settings.http_host, port=port or settings.http_port)
