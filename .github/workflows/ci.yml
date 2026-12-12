@@ -47,6 +47,23 @@ jobs:
       - name: Tests with coverage
         run: uv run pytest --cov=darijadesk --cov-fail-under=85 --cov-report=term-missing
 
+  evals-replay:
+    name: evals-replay
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+        with:
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked
+      - name: Replay the eval corpus
+        run: uv run darijadesk eval --mode replay --strict
+      - name: Replay the red-team suite
+        run: uv run darijadesk redteam --mode replay --strict
+
   security:
     name: security
     runs-on: ubuntu-latest
