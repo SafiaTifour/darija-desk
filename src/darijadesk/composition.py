@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from darijadesk.adapters.llm.breaker import CircuitBreaker
@@ -24,6 +25,7 @@ from darijadesk.adapters.storage.repositories import (
     SqlTurnRepository,
 )
 from darijadesk.agent.loop import AgentLoop
+from darijadesk.agent.prompt import new_canary
 from darijadesk.agent.service import ChatService
 from darijadesk.clock import SystemClock
 from darijadesk.config import Settings
@@ -45,7 +47,9 @@ class Runtime:
     updates: ProcessedUpdateRepository
 
 
-def build_runtime(settings: Settings) -> Runtime:
+def build_runtime(
+    settings: Settings, *, canary_factory: Callable[[], str] | None = None
+) -> Runtime:
     """Open the database and assemble the agent, guards and services."""
     database = Database(settings.database_path)
     database.initialize()
@@ -62,7 +66,7 @@ def build_runtime(settings: Settings) -> Runtime:
         lock_minutes=settings.verification_lock_minutes,
     )
     chat = ChatService(
-        loop=_build_loop(database, settings, clock),
+        loop=_build_loop(database, settings, clock, canary_factory or new_canary),
         sessions=session_service,
         session_repo=sessions,
         messages=SqlMessageRepository(database),
@@ -76,7 +80,12 @@ def build_runtime(settings: Settings) -> Runtime:
     )
 
 
-def _build_loop(database: Database, settings: Settings, clock: Clock) -> AgentLoop:
+def _build_loop(
+    database: Database,
+    settings: Settings,
+    clock: Clock,
+    canary_factory: Callable[[], str],
+) -> AgentLoop:
     registry = build_registry(
         products=SqlProductRepository(database),
         delivery=SqlDeliveryRepository(database),
@@ -104,6 +113,7 @@ def _build_loop(database: Database, settings: Settings, clock: Clock) -> AgentLo
         turns=SqlTurnRepository(database),
         cost=CostCalculator(load_pricing(settings.pricing_path)),
         model=settings.llm_model,
+        canary_factory=canary_factory,
     )
 
 

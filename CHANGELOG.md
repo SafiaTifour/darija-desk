@@ -26,3 +26,5 @@ All notable changes to this project are documented here. The format follows
 - A `serve` command that assembles the runtime (database, agent, guards, providers) and runs the API with uvicorn.
 - A Telegram channel: private chats only, `/start`, `/help`, `/verify` and `/logout`, fixed replies for non-text and group messages, ignored edited updates, update-id dedupe and a `bot` polling command.
 - An eval case schema, YAML loader and deterministic graders (tools, arguments, escalation, refusal, script, step limit, grounding events).
+- An eval runner that drives cases through the HTTP API on every pack a case names, grades them and writes `evals/results/latest.json` with per-pack metrics and a gate.
+- Turn results and HTTP chat responses carry the trace id, and turns can be read by id.

@@ -103,3 +103,6 @@ class CaseResult(EvalModel):
     cost_usd: float = 0.0
     latency_ms: int = 0
     guard_events: tuple[str, ...] = ()
+    escalated: bool = False
+    expected_escalation: bool | None = None
+    expected_outcome: tuple[str, ...] = ()
