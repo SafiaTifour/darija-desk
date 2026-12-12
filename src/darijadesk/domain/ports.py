@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import date, datetime
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
+from darijadesk.domain.llm import ChatMessage, LLMResponse
 from darijadesk.domain.models import (
     Customer,
     DeliveryZone,
@@ -148,6 +149,20 @@ class HandoffRepository(Protocol):
 
     def open_handoffs(self, limit: int = 50) -> Sequence[Handoff]:
         """Return recent open handoffs."""
+
+
+class LLMClient(Protocol):
+    """One tool-aware chat completion call."""
+
+    async def complete(
+        self,
+        messages: Sequence[ChatMessage],
+        tools: Sequence[Mapping[str, Any]],
+        *,
+        temperature: float = 0.0,
+        max_tokens: int = 400,
+    ) -> LLMResponse:
+        """Return the assistant message and token usage."""
 
 
 class FlagRepository(Protocol):

@@ -89,3 +89,7 @@ class LLMResponseError(LLMError):
 
 class CircuitOpenError(LLMError):
     """The circuit breaker is open; calls fail fast."""
+
+
+class ReplayCacheMiss(LLMError):
+    """A replay-mode call has no recorded response."""
