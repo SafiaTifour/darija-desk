@@ -1,0 +1,87 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "darijadesk"
+dynamic = ["version"]
+description = "Secure, observable customer-support agent for Algerian e-commerce (Darija, Arabizi, French)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Safia Tifour" }]
+dependencies = [
+    "fastapi>=0.115",
+    "openai>=1.59",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "python-telegram-bot>=21.10",
+    "pyyaml>=6.0",
+    "streamlit>=1.41",
+    "structlog>=24.4",
+    "tenacity>=9.0",
+    "typer>=0.15",
+    "uvicorn[standard]>=0.34",
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.8",
+    "hypothesis>=6.123",
+    "mypy>=1.14",
+    "pip-audit>=2.8",
+    "pre-commit>=4.0",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+
+[tool.hatch.version]
+path = "src/darijadesk/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/darijadesk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["darijadesk"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-m 'not eval_live and not redteam_live' --strict-markers --strict-config"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "unit: fast isolated tests",
+    "integration: tests spanning adapters, storage and channels",
+    "security: compromised-model and guard tests",
+    "resilience: fault-injection tests",
+    "eval_live: calls the real model provider",
+    "redteam_live: calls the real model provider with attack cases",
+]
+
+[tool.coverage.run]
+source = ["darijadesk"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
