@@ -124,3 +124,35 @@ class Session(FrozenModel):
     tokens_used: int = 0
     messages_today: int = 0
     messages_date: date | None = None
+
+
+class TurnStep(FrozenModel):
+    """One timed model or tool call inside a turn."""
+
+    kind: str
+    name: str
+    status: str = "ok"
+    duration_ms: int = Field(default=0, ge=0)
+    tokens_in: int = Field(default=0, ge=0)
+    tokens_out: int = Field(default=0, ge=0)
+    args_json: str = "{}"
+
+
+class Turn(FrozenModel):
+    """One traced customer turn, as persisted in the turns table."""
+
+    trace_id: str
+    ts: datetime
+    session_hash: str
+    prompt_version: str
+    prompt_sha256: str
+    shop_pack_hash: str
+    model: str
+    outcome: str
+    tokens_in: int = Field(default=0, ge=0)
+    tokens_out: int = Field(default=0, ge=0)
+    cost_usd: float = Field(default=0.0, ge=0)
+    latency_ms: int = Field(default=0, ge=0)
+    steps: tuple[TurnStep, ...] = ()
+    guardrail_events: tuple[str, ...] = ()
+    error: str | None = None

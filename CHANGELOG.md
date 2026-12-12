@@ -18,3 +18,4 @@ All notable changes to this project are documented here. The format follows
 - Guards and budgets: NFKC input cleaning with injection flags, per-session minute and daily rate limits, conversation token and UTC daily spend budgets, and an output guard that blocks the canary, foreign PII and ungrounded amounts or order ids.
 - Prompt v1 with a per-turn canary and a bounded shop-data block, and a bounded agent loop (four tool rounds, three calls per round, eight messages of history) with one tool-argument repair, safe fallbacks, automatic handoffs and the kill switch.
 - Shadow cost accounting from `config/pricing.yaml`, so turns can be costed even when the provider tier is free.
+- One trace row per turn in the `turns` table, with prompt and pack hashes, redacted step arguments, tokens, cost, latency and guardrail events.
