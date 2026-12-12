@@ -1,0 +1,46 @@
+name: live-evals
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-evals-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live:
+    name: live
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://openrouter.ai/api/v1' }}
+      LLM_MODEL: ${{ vars.LLM_MODEL || 'openai/gpt-oss-120b' }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      SESSION_HASH_SECRET: ${{ secrets.SESSION_HASH_SECRET || 'live-evals-session-secret' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@d0d8abe699bfb85fec6de9f7adb5ae17292296ff # v6
+        with:
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --locked
+      - name: Run the eval corpus against the provider
+        run: uv run darijadesk eval --mode live
+      - name: Run the red-team suite against the provider
+        run: uv run darijadesk redteam --mode live
+      - name: Write the report
+        run: uv run darijadesk report
+      - name: Upload the results
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: live-evals
+          path: |
+            evals/results/latest.json
+            evals/results/redteam.json
+            docs/RESULTS.md
+          retention-days: 30
