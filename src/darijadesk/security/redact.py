@@ -29,6 +29,13 @@ def redact_pii(text: str) -> str:
     return masked
 
 
+def find_pii(text: str) -> tuple[str, ...]:
+    """Return every email and phone number found in the text."""
+    return tuple(match.group(0) for match in _EMAIL.finditer(text)) + tuple(
+        match.group(0) for match in _PHONE.finditer(text)
+    )
+
+
 def clean_text(text: str, limit: int = 300) -> str:
     """Strip control and zero-width characters, collapse whitespace and cap length."""
     cleaned = _CONTROL.sub(" ", text)

@@ -15,3 +15,4 @@ All notable changes to this project are documented here. The format follows
 - Validated shop packs: Pydantic schema with size and character limits, atomic strict import, `--skip-invalid` reports, pack hashing and a second sample pack.
 - Shop info tool answering FAQ and shop-detail questions from the active pack.
 - Resilient model client: provider-neutral chat models, retries only for timeouts, 429 and 5xx with Retry-After, a five-failure circuit breaker with half-open probing, and a live/record/replay response cache keyed by the full request.
+- Guards and budgets: NFKC input cleaning with injection flags, per-session minute and daily rate limits, conversation token and UTC daily spend budgets, and an output guard that blocks the canary, foreign PII and ungrounded amounts or order ids.
