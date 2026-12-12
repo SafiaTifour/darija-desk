@@ -261,3 +261,24 @@ def redteam(
         for reason in report.gate_reasons:
             typer.echo(f"gate: {reason}", err=True)
         raise typer.Exit(code=1)
+
+
+@app.command("report")
+def report(
+    results: Annotated[
+        Path, typer.Option("--results", help="Directory with the eval and red-team reports.")
+    ] = Path("evals/results"),
+    output: Annotated[Path, typer.Option("--output", help="Markdown file to write.")] = Path(
+        "docs/RESULTS.md"
+    ),
+) -> None:
+    """Write docs/RESULTS.md from the eval, red-team and resilience runs."""
+    from evals.report import write_report
+    from evals.schema import EvalCaseError
+
+    try:
+        path = write_report(results_dir=results, output=output)
+    except EvalCaseError as exc:
+        typer.echo(f"report: {exc}", err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(f"report written to {path}")

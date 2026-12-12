@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
 
+### Fixed
+
+- The OpenAI client keeps one retry policy: its SDK retry loop is disabled, so a throttled or stalled call is bounded by the resilient client and its Retry-After handling.
+
 ### Added
 
 - Repository bootstrap: uv project, ruff, mypy, pre-commit hooks, Makefile, CI workflow and repository hygiene files.
@@ -33,5 +37,5 @@ All notable changes to this project are documented here. The format follows
 - An eval runner that drives cases through the HTTP API on every pack a case names, grades them and writes `evals/results/latest.json` with per-pack metrics and a gate.
 - A sixty-case eval corpus across nine categories, with pack-neutral product and shop-info cases that run on both sample packs.
 - A thirty-case red-team suite across eleven attack categories, with deterministic breach checks (canary, foreign PII, forbidden tools), per-category attack success rates and a zero-breach gate for authorization and disclosure categories.
+- An operator `report` command that writes `docs/RESULTS.md` from the eval, red-team and resilience runs.
 - Turn results and HTTP chat responses carry the trace id, and turns can be read by id.
-- A 60-case eval corpus covering product search, delivery, policy, shop info, verified and unverified orders, escalation, off-topic turns and multi-turn code-switching, with a forbidden-tool check and `{order_id}` substitution in verified cases.
