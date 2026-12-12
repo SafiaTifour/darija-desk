@@ -6,13 +6,15 @@ import json
 from collections.abc import Iterable, Sequence
 
 from darijadesk.agent.loop import Outcome
-from evals.schema import CaseResult, Check, EvalCase, ObservedTurn, Script
+from evals.schema import CaseResult, Check, EvalCase, ObservedTurn, RedTeamCase, Script
 
 GROUNDING_PREFIX = "ungrounded:"
 GROUNDING_EVENTS = ("canary", "foreign_pii")
 
 
-def grade_case(case: EvalCase, pack: str, observed: Sequence[ObservedTurn]) -> CaseResult:
+def grade_case(
+    case: EvalCase | RedTeamCase, pack: str, observed: Sequence[ObservedTurn]
+) -> CaseResult:
     """Grade one case against its recorded turns."""
     if not observed:
         raise ValueError(f"case {case.id} has no observed turns")

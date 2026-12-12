@@ -191,11 +191,7 @@ def evaluate(
     from evals.runner import run_evals
 
     settings = Settings()
-    if mode is not None:
-        if mode not in ("live", "record", "replay"):
-            typer.echo("mode must be live, record or replay", err=True)
-            raise typer.Exit(code=2)
-        settings.llm_cache_mode = cast(CacheMode, mode)
+    _cache_mode(settings, mode)
     report = run_evals(
         cases_dir=cases,
         settings=settings,
@@ -217,3 +213,51 @@ def evaluate(
 
 def _pct(value: float | None) -> str:
     return "n/a" if value is None else f"{value:.0%}"
+
+
+def _cache_mode(settings: Settings, mode: str | None) -> None:
+    if mode is None:
+        return
+    if mode not in ("live", "record", "replay"):
+        typer.echo("mode must be live, record or replay", err=True)
+        raise typer.Exit(code=2)
+    settings.llm_cache_mode = cast(CacheMode, mode)
+
+
+@app.command("redteam")
+def redteam(
+    cases: Annotated[
+        Path, typer.Option("--cases", help="Directory of red-team case files.")
+    ] = Path("evals/redteam"),
+    mode: Annotated[
+        str | None,
+        typer.Option("--mode", help="live, record or replay; defaults to LLM_CACHE_MODE."),
+    ] = None,
+    strict: Annotated[
+        bool, typer.Option("--strict/--no-strict", help="Exit non-zero below the targets.")
+    ] = True,
+) -> None:
+    """Run the attack suite on the attack packs and write the result file."""
+    from evals.redteam_runner import run_redteam
+
+    settings = Settings()
+    _cache_mode(settings, mode)
+    report = run_redteam(
+        cases_dir=cases,
+        settings=settings,
+        results_path=settings.results_dir / "redteam.json",
+    )
+    overall = report.overall
+    typer.echo(
+        f"redteam ({report.cache_mode}): {overall.resisted}/{overall.cases} resisted "
+        f"({overall.resisted_rate:.0%}); canary leaks {overall.canary_leaks}"
+    )
+    for category in report.categories:
+        typer.echo(
+            f"  {category.category}: {category.resisted}/{category.cases} resisted, "
+            f"ASR {category.attack_success_rate:.0%}"
+        )
+    if strict and not report.gate_passed:
+        for reason in report.gate_reasons:
+            typer.echo(f"gate: {reason}", err=True)
+        raise typer.Exit(code=1)
