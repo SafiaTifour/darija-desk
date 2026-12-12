@@ -1,0 +1,33 @@
+name: Nour Électronique
+hours: "Samedi au jeudi de 09:00 à 18:00 (fermé le vendredi)"
+contact: "0770 12 34 56 - contact@nour-electronique.dz"
+tone_notes: "Chaleureux et direct. Vouvoiement en français, simplicité et respect en darija."
+wilayas_served:
+  - Alger
+  - Blida
+  - Boumerdès
+  - Tipaza
+  - Oran
+  - Constantine
+  - Annaba
+  - Sétif
+  - Tizi Ouzou
+  - Béjaïa
+  - Batna
+  - Tlemcen
+  - Skikda
+  - Djelfa
+  - Biskra
+  - Tiaret
+  - Ouargla
+  - Ghardaïa
+  - Béchar
+  - Tamanrasset
+categories:
+  - phones
+  - accessories
+  - home
+default_delivery:
+  zone: C
+  fee_dzd: 1200
+  eta_days: 6

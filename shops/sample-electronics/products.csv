@@ -1,0 +1,25 @@
+id,name_fr,name_ar,category,price_dzd,stock,description
+P001,Téléphone Saphir 5G,هاتف سفير 5G,phones,42000,12,Écran 6.6 pouces 128 Go batterie 5000 mAh
+P002,Téléphone Atlas Mini,هاتف أطلس ميني,phones,28000,20,Écran 5.8 pouces 64 Go léger
+P003,Téléphone Nour Pro Max,هاتف نور برو ماكس,phones,65000,5,Écran 6.8 pouces 256 Go appareil photo 108 MP
+P004,Téléphone Sahara Go,هاتف صحارى غو,phones,18000,30,Entrée de gamme 32 Go double SIM
+P005,Téléphone Casbah X,هاتف قصبة اكس,phones,52000,7,Écran AMOLED 128 Go charge rapide
+P006,Téléphone Riad Lite,هاتف رياض لايت,phones,24000,15,Écran 6.1 pouces 128 Go
+P007,Casque Bluetooth Aura,سماعات أورا,accessories,9500,25,Réduction de bruit autonomie 20 heures
+P008,Chargeur rapide 33W,شاحن سريع 33 واط,accessories,3500,60,Chargeur USB-C 33 watts
+P009,Coque de protection Saphir,غطاء حماية سفير,accessories,1500,100,Coque renforcée pour Saphir 5G
+P010,Écouteurs filaires Basic,سماعات سلكية بيسيك,accessories,1200,80,Écouteurs avec micro et télécommande
+P011,Batterie externe 10000 mAh,بطارية متنقلة 10000,accessories,4500,40,Deux ports USB sortie 20 watts
+P012,Support téléphone voiture,حامل هاتف للسيارة,accessories,2200,35,Support magnétique ajustable
+P013,Câble USB-C 1m,كابل USB-C,accessories,800,120,Câble de charge et de données
+P014,Montre connectée Fit,ساعة ذكية فيت,accessories,12500,18,Suivi activité étanche 5 ATM
+P015,Lampe LED de bureau,مصباح مكتب LED,home,3200,45,Lampe pliable trois intensités
+P016,Ventilateur sur pied,مروحة أرضية,home,8900,22,Trois vitesses hauteur réglable
+P017,Bouilloire électrique 1.7L,غلاية كهربائية,home,5400,30,Bouilloire inox arrêt automatique
+P018,Mixeur plongeant,خلاط يدوي,home,6700,16,Mixeur 700 watts accessoires inclus
+P019,Théière électrique,براد شاي كهربائي,home,4800,24,Théière 1.8L base rotative
+P020,Multiprise 4 ports,مشترك كهربائي,home,1900,70,Multiprise avec interrupteur
+P021,Radio portable,راديو محمول,home,3900,14,Radio FM et Bluetooth
+P022,Aspirateur balai,مكنسة كهربائية,home,21000,6,Aspirateur sans fil 25 minutes
+P023,Balance de cuisine,ميزان مطبخ,home,2500,33,Balance digitale précision 1 gramme
+P024,Réveil digital,ساعة منبه رقمية,home,1800,50,Réveil LED double alarme
