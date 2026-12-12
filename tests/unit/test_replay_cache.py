@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+from pydantic import SecretStr
 
 from darijadesk.adapters.llm.cache import ReplayCache
 from darijadesk.adapters.llm.fake import text_response
+from darijadesk.composition import build_runtime
+from darijadesk.config import Settings
 from darijadesk.domain.errors import ReplayCacheMiss
 from darijadesk.domain.llm import ChatMessage
 
@@ -54,3 +59,17 @@ def test_corrupted_entry_is_reported(tmp_path) -> None:
     (tmp_path / f"{key}.json").write_text("{not json", encoding="utf-8")
     with pytest.raises(ReplayCacheMiss):
         ReplayCache(tmp_path, "replay").get(key)
+
+
+@pytest.mark.unit
+def test_a_replay_runtime_builds_without_a_provider_key(tmp_path: Path) -> None:
+    settings = Settings(
+        llm_cache_mode="replay",
+        llm_api_key=SecretStr(""),
+        database_path=tmp_path / "replay.db",
+        shop_pack_dir=Path("shops/sample-electronics"),
+        cache_dir=tmp_path / "cache",
+        results_dir=tmp_path / "results",
+    )
+    runtime = build_runtime(settings)
+    assert runtime.chat is not None
