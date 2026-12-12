@@ -163,7 +163,7 @@ def _shop_detail_entries(shop: dict[str, Any]) -> list[FaqEntry]:
 def _build_orders(
     products: list[Product], now: datetime, random_seed: int
 ) -> list[tuple[str, str, str, str, int, str, str]]:
-    rng = random.Random(random_seed)
+    rng = random.Random(random_seed)  # nosec B311 - deterministic synthetic data, not crypto
     orders: list[tuple[str, str, str, str, int, str, str]] = []
     for number in range(1, 51):
         customer_id = CUSTOMERS[rng.randrange(len(CUSTOMERS))][0]
