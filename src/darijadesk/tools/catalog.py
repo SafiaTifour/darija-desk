@@ -2,12 +2,28 @@
 
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import Field, field_validator
 
 from darijadesk.domain.models import Category, Session
 from darijadesk.domain.ports import ProductRepository
+from darijadesk.domain.text import normalize_text
 from darijadesk.security.redact import clean_text
 from darijadesk.tools.base import Tool, ToolInput
+
+CATEGORY_ALIASES = {
+    "accessoire": "accessories",
+    "accessoires": "accessories",
+    "accessory": "accessories",
+    "اكسسوارات": "accessories",
+    "telephone": "phones",
+    "telephones": "phones",
+    "portable": "phones",
+    "vetement": "clothing",
+    "vetements": "clothing",
+    "habit": "clothing",
+    "habits": "clothing",
+    "maison": "home",
+}
 
 
 class SearchProductsInput(ToolInput):
@@ -16,6 +32,13 @@ class SearchProductsInput(ToolInput):
     query: str = Field(min_length=2, max_length=100)
     category: Category | None = None
     max_price_dzd: int | None = Field(default=None, ge=0, le=1_000_000)
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def _accept_category_aliases(cls, value: object) -> object:
+        if not isinstance(value, str):
+            return value
+        return CATEGORY_ALIASES.get(normalize_text(value), value)
 
 
 def build_search_products_tool(products: ProductRepository) -> Tool[SearchProductsInput]:

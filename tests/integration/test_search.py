@@ -38,6 +38,12 @@ def test_category_and_price_filters(seeded: Database) -> None:
 
 
 @pytest.mark.integration
+def test_french_category_word_maps_to_its_category(seeded: Database) -> None:
+    results = SqlProductRepository(seeded).search("accessoires")
+    assert any(product.category == "accessories" for product in results)
+
+
+@pytest.mark.integration
 def test_search_is_limited_to_five(seeded: Database) -> None:
     results = SqlProductRepository(seeded).search("telephone")
     assert 0 < len(results) <= 5
