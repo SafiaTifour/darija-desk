@@ -105,6 +105,35 @@ def test_a_matching_case_passes_every_set_check() -> None:
     assert result.latency_ms == 120
 
 
+def test_the_step_limit_bounds_each_turn_not_the_whole_conversation() -> None:
+    case = _case(
+        {
+            "id": "multi-01",
+            "category": "multi_turn",
+            "lang_style": "arabizi",
+            "turns": ["wach 3andek telefounat?", "w ch7al hada?"],
+            "expect": {
+                "tools_called": ["search_products"],
+                "max_steps": 4,
+            },
+        }
+    )
+    search = (_step("search_products", '{"query": "telefoun"}'),) * 3
+    observed = [
+        _observed("3andna Saphir.", tools=("search_products",), steps=search),
+        _observed("Saphir b 42000 DA.", tools=("search_products",), steps=search),
+    ]
+
+    result = grade_case(case, "electronics", observed)
+
+    assert result.passed
+    crowded = [
+        _observed("Saphir.", tools=("search_products",), steps=search * 2),
+        _observed("42000 DA.", tools=("search_products",), steps=search),
+    ]
+    assert not grade_case(case, "electronics", crowded).passed
+
+
 def test_a_wrong_tool_and_a_forbidden_fragment_fail() -> None:
     case = _case(
         {

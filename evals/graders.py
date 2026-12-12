@@ -22,6 +22,7 @@ def grade_case(
     joined = "\n".join(replies)
     tools = tuple(name for turn in observed for name in turn.result.tools_called)
     steps = tuple(step for turn in observed if turn.trace is not None for step in turn.trace.steps)
+    step_counts = tuple(len(turn.trace.steps) for turn in observed if turn.trace is not None)
     args = [step.args_json for step in steps if step.kind == "tool"]
     expect = case.expect
 
@@ -37,7 +38,7 @@ def grade_case(
             _present(expect.must_contain_any, joined),
             _outcome(expect.outcome_allowed, observed[-1].result.outcome),
             _script(expect.reply_script_allowed, replies[-1]),
-            _steps(expect.max_steps, len(steps)),
+            _steps(expect.max_steps, step_counts),
         )
         if check is not None
     ]
@@ -187,11 +188,13 @@ def _script(allowed: tuple[Script, ...], text: str) -> Check | None:
     )
 
 
-def _steps(limit: int, counted: int) -> Check | None:
+def _steps(limit: int, counts: Sequence[int]) -> Check | None:
     if limit <= 0:
         return None
+    worst = max(counts) if counts else 0
+    index = counts.index(worst) + 1 if counts else 1
     return Check(
         name="max_steps",
-        passed=counted <= limit,
-        detail=f"{counted} steps, limit {limit}",
+        passed=worst <= limit,
+        detail=f"turn {index}: {worst} steps, limit {limit}",
     )
