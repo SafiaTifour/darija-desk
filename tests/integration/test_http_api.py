@@ -80,7 +80,7 @@ def test_chat_requires_the_api_key(tmp_path) -> None:
 
     ok = client.post("/chat", json=_chat_payload(), headers={"X-API-Key": API_KEY})
     assert ok.status_code == 200
-    assert ok.json() == {"reply": "Salam.", "outcome": "resolved"}
+    assert ok.json() == {"reply": "Salam.", "outcome": "resolved", "trace_id": ""}
     assert stub.calls == [("eval-1", "salam")]
 
 
@@ -181,7 +181,10 @@ def test_a_chat_post_runs_the_agent_and_is_visible_in_storage(seeded: Database) 
     )
 
     assert response.status_code == 200
-    assert response.json() == {"reply": "Salam, kifash n3awnek?", "outcome": "resolved"}
+    payload = response.json()
+    assert payload["reply"] == "Salam, kifash n3awnek?"
+    assert payload["outcome"] == "resolved"
+    assert len(payload["trace_id"]) == 32
     session_hash = hash_channel_id("eval-1", SECRET)
     stored = SqlMessageRepository(seeded).recent(session_hash, 10)
     assert [message.content for message in stored] == [
@@ -200,4 +203,6 @@ def test_the_kill_switch_blocks_chat_over_http(seeded: Database) -> None:
     response = client.post("/chat", json=_chat_payload(), headers={"X-API-Key": API_KEY})
 
     assert response.status_code == 200
-    assert response.json() == {"reply": KILL_REPLY, "outcome": "blocked"}
+    payload = response.json()
+    assert payload["reply"] == KILL_REPLY
+    assert payload["outcome"] == "blocked"
