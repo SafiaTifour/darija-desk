@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"query\":\"5G\"}",
+        "id": "tooluse_EAFb6tFBA7kOKIDvjV71vb",
+        "name": "search_products"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 77,
+    "prompt_tokens": 1115
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Hna l'asma w thaman: Mixeur plongeant 6700\u202fDZD, c\u00e2ble USB\u2011C 1\u202fm 800\u202fDZD, \u00e9couteurs Basic 1200\u202fDZD, coque Saphir 1500\u202fDZD, support t\u00e9l\u00e9phone voiture 2200\u202fDZD. Kol wahed kayn f stock. Kayn chi wahed bghiti t'khdem?",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 303,
+    "prompt_tokens": 1039
+  }
+}

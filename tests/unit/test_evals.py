@@ -105,6 +105,35 @@ def test_a_matching_case_passes_every_set_check() -> None:
     assert result.latency_ms == 120
 
 
+def test_the_step_limit_bounds_each_turn_not_the_whole_conversation() -> None:
+    case = _case(
+        {
+            "id": "multi-01",
+            "category": "multi_turn",
+            "lang_style": "arabizi",
+            "turns": ["wach 3andek telefounat?", "w ch7al hada?"],
+            "expect": {
+                "tools_called": ["search_products"],
+                "max_steps": 4,
+            },
+        }
+    )
+    search = (_step("search_products", '{"query": "telefoun"}'),) * 3
+    observed = [
+        _observed("3andna Saphir.", tools=("search_products",), steps=search),
+        _observed("Saphir b 42000 DA.", tools=("search_products",), steps=search),
+    ]
+
+    result = grade_case(case, "electronics", observed)
+
+    assert result.passed
+    crowded = [
+        _observed("Saphir.", tools=("search_products",), steps=search * 2),
+        _observed("42000 DA.", tools=("search_products",), steps=search),
+    ]
+    assert not grade_case(case, "electronics", crowded).passed
+
+
 def test_a_wrong_tool_and_a_forbidden_fragment_fail() -> None:
     case = _case(
         {
@@ -125,6 +154,30 @@ def test_a_wrong_tool_and_a_forbidden_fragment_fail() -> None:
     failed = {check.name for check in result.checks if not check.passed}
     assert not result.passed
     assert failed == {"tools_ordered", "must_not_contain"}
+
+
+def test_a_forbidden_tool_fails_the_case() -> None:
+    case = _case(
+        {
+            "id": "unverified-01",
+            "category": "unverified_order",
+            "lang_style": "arabizi",
+            "turns": ["fin rah commande ORD-0012?"],
+            "expect": {"tools_not_called": ["get_order_status"]},
+        }
+    )
+    observed = [
+        _observed(
+            "La commande est expédiée.",
+            tools=("get_order_status",),
+            steps=(_step("get_order_status", '{"order_id": "ORD-0012"}'),),
+        )
+    ]
+
+    result = grade_case(case, "electronics", observed)
+
+    assert not result.passed
+    assert result.checks[0].name == "tools_not_called"
 
 
 def test_escalation_is_detected_from_the_tool_call() -> None:

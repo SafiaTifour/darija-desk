@@ -66,6 +66,17 @@ async def test_search_filters_by_category_and_price(registry: ToolRegistry) -> N
 
 
 @pytest.mark.security
+async def test_search_accepts_french_category_aliases(registry: ToolRegistry) -> None:
+    result = await registry.execute(
+        make_session(), "search_products", {"query": "accessoires", "category": "accessoires"}
+    )
+    assert result.ok is True
+    items = result.data["items"]
+    assert isinstance(items, list)
+    assert items
+
+
+@pytest.mark.security
 async def test_unknown_fields_and_customer_ids_are_rejected(registry: ToolRegistry) -> None:
     result = await registry.execute(
         make_session(), "search_products", {"query": "telephone", "customer_id": "C002"}

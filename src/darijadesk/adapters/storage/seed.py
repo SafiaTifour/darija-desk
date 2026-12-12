@@ -50,7 +50,7 @@ def _build_orders(
     orders: list[tuple[str, str, str, str, int, str, str]] = []
     for number in range(1, 51):
         customer_id = CUSTOMERS[rng.randrange(len(CUSTOMERS))][0]
-        chosen = rng.sample(products, k=rng.randint(1, 3))
+        chosen = rng.sample(products, k=min(len(products), rng.randint(1, 3)))
         items: list[dict[str, str | int]] = []
         total = 0
         for product in chosen:

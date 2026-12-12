@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Voici les accessoires et leurs prix\u202f: Bracelet artisanal\u202f1500\u202fDZD, Ceinture tiss\u00e9e\u202f1800\u202fDZD, Foulard en soie\u202f2600\u202fDZD, Ch\u00e2le en laine\u202f3100\u202fDZD, Sac en cuir\u202f9800\u202fDZD. Tous sont en stock.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 294,
+    "prompt_tokens": 1302
+  }
+}

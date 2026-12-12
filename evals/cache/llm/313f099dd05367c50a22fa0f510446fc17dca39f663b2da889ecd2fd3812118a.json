@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"order_id\": \"ORD-0044\"\n}",
+        "id": "chatcmpl-tool-a4c91074fbaf6f57",
+        "name": "get_order_status"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 115,
+    "prompt_tokens": 1002
+  }
+}

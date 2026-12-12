@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "We have several accessories available: a bracelet for\u202f1\u202f500\u202fDZD, a woven belt for\u202f1\u202f800\u202fDZD, a silk scarf for\u202f2\u202f600\u202fDZD, a wool shawl for\u202f3\u202f100\u202fDZD, and a leather bag for\u202f9\u202f800\u202fDZD. All items are currently in stock. Let us know if you\u2019d like more details or to place an order.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 283,
+    "prompt_tokens": 1404
+  }
+}

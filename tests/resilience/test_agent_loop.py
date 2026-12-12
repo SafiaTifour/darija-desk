@@ -17,7 +17,7 @@ from darijadesk.adapters.storage.repositories import (
     SqlSessionRepository,
     SqlShopRepository,
 )
-from darijadesk.agent.loop import FALLBACK_REPLY, AgentLoop, Outcome
+from darijadesk.agent.loop import FALLBACK_REPLY, HANDOFF_REPLY, AgentLoop, Outcome
 from darijadesk.domain.errors import LLMTimeoutError, StorageError, ToolExecutionError
 from darijadesk.domain.llm import ChatMessage, LLMResponse, TokenUsage, ToolCall
 from darijadesk.domain.models import HandoffReason, MessageRole, Session
@@ -124,6 +124,8 @@ async def test_malformed_tool_json_twice_falls_back_with_handoff(seeded: Databas
     result = await loop.run(_session(), "bonjour")
     assert result.outcome is Outcome.ERROR
     assert result.reply == FALLBACK_REPLY
+    assert result.tokens_in == 20
+    assert result.tokens_out > 0
     assert HandoffReason.TECHNICAL_FAILURE in _reasons(seeded)
 
 
@@ -261,7 +263,7 @@ async def test_output_guard_replaces_an_invented_price(seeded: Database) -> None
 
 
 @pytest.mark.resilience
-async def test_model_escalation_sets_the_outcome(seeded: Database) -> None:
+async def test_model_escalation_stops_the_loop_with_a_handoff_notice(seeded: Database) -> None:
     inner = FakeLLM(
         [
             tool_call_response(
@@ -274,7 +276,21 @@ async def test_model_escalation_sets_the_outcome(seeded: Database) -> None:
     loop, _ = _loop(seeded, inner)
     result = await loop.run(_session(), "bghit nhder m3a insan")
     assert result.outcome is Outcome.ESCALATED
+    assert result.reply == HANDOFF_REPLY
+    assert result.llm_calls == 1
+    assert result.tools_called == ("escalate_to_human",)
     assert HandoffReason.HUMAN_REQUEST in _reasons(seeded)
+
+
+@pytest.mark.resilience
+async def test_an_empty_model_answer_falls_back_and_hands_off(seeded: Database) -> None:
+    inner = FakeLLM([text_response("")])
+    loop, _ = _loop(seeded, inner)
+    result = await loop.run(_session(), "salam")
+    assert result.outcome is Outcome.ERROR
+    assert result.reply == FALLBACK_REPLY
+    assert "empty_answer" in result.guard_events
+    assert HandoffReason.TECHNICAL_FAILURE in _reasons(seeded)
 
 
 @pytest.mark.resilience

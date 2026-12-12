@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "\u0627\u0644\u062f\u064a\u0644\u064a\u0641\u0631\u064a \u0644\u0644\u062c\u0632\u0627\u0626\u0631 (\u0648\u0644\u0627\u064a\u0629 \u0627\u0644\u062c\u0632\u0627\u0626\u0631) \u0647\u0648 400\u202f\u062f.\u062c. \u0648\u062a\u0633\u062a\u063a\u0631\u0642 \u062a\u0642\u0631\u064a\u0628\u064b\u0627 2 \u0623\u064a\u0627\u0645. \u0625\u0630\u0627 \u0639\u0646\u062f\u0643 \u0633\u0624\u0627\u0644 \u0622\u062e\u0631 \u0645\u0631\u062d\u0628\u0627!",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 153,
+    "prompt_tokens": 1044
+  }
+}

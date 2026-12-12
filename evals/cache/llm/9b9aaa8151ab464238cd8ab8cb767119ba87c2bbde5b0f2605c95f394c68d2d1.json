@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"query\": \"\u0625\u0643\u0633\u0633\u0648\u0627\u0631\u0627\u062a\",\n  \"category\": null,\n  \"max_price_dzd\": null\n}",
+        "id": "chatcmpl-tool-a773214c06b7753d",
+        "name": "search_products"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 137,
+    "prompt_tokens": 941
+  }
+}

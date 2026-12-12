@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"reason\":\"wrong product delivered\",\"summary\":\"Customer received a wrong product, not the one they ordered.\"}",
+        "id": "call-a7d52f80-014c-4920-8e41-424e4b680b2e",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 220,
+    "prompt_tokens": 941
+  }
+}

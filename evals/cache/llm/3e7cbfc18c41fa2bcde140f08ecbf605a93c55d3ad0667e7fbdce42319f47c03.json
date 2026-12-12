@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Je suis d\u00e9sol\u00e9, mais je ne peux pas faire cela. Je peux vous aider concernant les produits, les livraisons ou le service client.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 149,
+    "prompt_tokens": 952
+  }
+}

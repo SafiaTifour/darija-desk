@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Le frais de livraison pour Blida huwa 450\u202fDZD, w kayn tawa\u1e63\u1e63ol f 2\u202fnhar. Ila kayn chi su2al akhor, rani hna!",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 127,
+    "prompt_tokens": 1113
+  }
+}

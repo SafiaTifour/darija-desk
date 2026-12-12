@@ -84,6 +84,12 @@ class SqlProductRepository:
                 results = self._add_synonym_matches(
                     connection, query, max_price_dzd, limit, results
                 )
+            elif category is not None and not results:
+                matched = self._synonym_categories(connection, query)
+                if category in matched:
+                    results = self._products_in_categories(
+                        connection, [category], max_price_dzd, limit
+                    )
         return results[:limit]
 
     def _add_synonym_matches(
@@ -94,19 +100,38 @@ class SqlProductRepository:
         limit: int,
         results: list[Product],
     ) -> list[Product]:
+        categories = self._synonym_categories(connection, query)
+        if not categories:
+            return results
+        extra = self._products_in_categories(connection, categories, max_price_dzd, limit)
+        seen = {product.id for product in results}
+        for product in extra:
+            if product.id not in seen and len(results) < limit:
+                results.append(product)
+                seen.add(product.id)
+        return results
+
+    @staticmethod
+    def _synonym_categories(connection: sqlite3.Connection, query: str) -> list[str]:
         terms = tokens(query)
         if not terms:
-            return results
+            return []
         padded_terms = (terms + [""] * 8)[:8]
         rows = connection.execute(
             "SELECT DISTINCT category FROM synonyms WHERE term IN (?, ?, ?, ?, ?, ?, ?, ?)",
             padded_terms,
         ).fetchall()
-        categories = sorted(row["category"] for row in rows)
-        if not categories:
-            return results
+        return sorted(row["category"] for row in rows)
+
+    @staticmethod
+    def _products_in_categories(
+        connection: sqlite3.Connection,
+        categories: list[str],
+        max_price_dzd: int | None,
+        limit: int,
+    ) -> list[Product]:
         padded_categories = (categories + [""] * 4)[:4]
-        extra = connection.execute(
+        rows = connection.execute(
             """
             SELECT * FROM products
             WHERE category IN (?, ?, ?, ?)
@@ -116,13 +141,7 @@ class SqlProductRepository:
             """,
             (*padded_categories, max_price_dzd, max_price_dzd, limit),
         ).fetchall()
-        seen = {product.id for product in results}
-        for row in extra:
-            product = _product(row)
-            if product.id not in seen and len(results) < limit:
-                results.append(product)
-                seen.add(product.id)
-        return results
+        return [_product(row) for row in rows]
 
     def get(self, product_id: str) -> Product | None:
         with self._db.connect() as connection:

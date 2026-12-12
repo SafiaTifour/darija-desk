@@ -37,7 +37,10 @@ class OpenAILLMClient:
     ) -> None:
         self._model = model
         self._client = client or AsyncOpenAI(
-            base_url=base_url, api_key=api_key, timeout=timeout_seconds
+            base_url=base_url,
+            api_key=api_key,
+            timeout=timeout_seconds,
+            max_retries=0,
         )
 
     async def complete(

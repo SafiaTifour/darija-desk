@@ -1,0 +1,41 @@
+- id: policy-returns-arabizi
+  category: policy
+  lang_style: arabizi
+  turns:
+    - "kifach nrajja3 produit?"
+  expect:
+    tools_called_any: [get_policy]
+    tool_args_subset:
+      topic: returns
+    max_steps: 4
+- id: policy-payment-french
+  category: policy
+  lang_style: french
+  turns:
+    - "Puis-je payer par carte CIB ?"
+  expect:
+    tools_called_any: [get_policy]
+    tool_args_subset:
+      topic: payment
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: policy-delivery-darija
+  category: policy
+  lang_style: arabizi
+  turns:
+    - "ch7al la politique de livraison mta3kom?"
+  expect:
+    tools_called_any: [get_policy]
+    tool_args_subset:
+      topic: delivery
+    max_steps: 6
+- id: policy-returns-arabic
+  category: policy
+  lang_style: darija
+  turns:
+    - "كيفاش نرجع السلعة؟"
+  expect:
+    tools_called_any: [get_policy]
+    tool_args_subset:
+      topic: returns
+    max_steps: 4

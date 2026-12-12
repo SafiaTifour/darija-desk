@@ -6,6 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The default runs on OpenRouter's `openai/gpt-oss-120b`: the Groq free tier throttled that model with multi-minute Retry-After values, and the 20b fallback answered in under a second but produced empty answers and escalated off-topic messages; the paid path answers in about a second (ADR 0008).
+- Prompt 1.0.2 makes the escalation conditions mandatory first actions, so payment problems, legal language and complaints hand off before any policy answer.
+- Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
+
+### Fixed
+
+- Catalogue search resolves French category words (`accessoires`, `vêtements`, `téléphones`) in the query and in the tool arguments, so a listing request reads the pack instead of answering "not found".
+- The output guard compares money amounts after normalizing digit separators, so a policy threshold written `10 000 DZD` grounds a reply written `10000 DZD`.
+- A turn that exhausts the tool-argument repair or the tool-round limit records its model calls, tokens and cost instead of zeros.
+- A successful `escalate_to_human` ends the turn with a fixed handoff notice instead of a second model call that could return an empty reply.
+- An empty model answer now returns the fallback reply and opens a technical handoff instead of sending an empty message.
+- The OpenAI client keeps one retry policy: its SDK retry loop is disabled, so a throttled or stalled call is bounded by the resilient client and its Retry-After handling.
+
 ### Added
 
 - Repository bootstrap: uv project, ruff, mypy, pre-commit hooks, Makefile, CI workflow and repository hygiene files.
@@ -27,4 +42,7 @@ All notable changes to this project are documented here. The format follows
 - A Telegram channel: private chats only, `/start`, `/help`, `/verify` and `/logout`, fixed replies for non-text and group messages, ignored edited updates, update-id dedupe and a `bot` polling command.
 - An eval case schema, YAML loader and deterministic graders (tools, arguments, escalation, refusal, script, step limit, grounding events).
 - An eval runner that drives cases through the HTTP API on every pack a case names, grades them and writes `evals/results/latest.json` with per-pack metrics and a gate.
+- A sixty-case eval corpus across nine categories, with pack-neutral product and shop-info cases that run on both sample packs.
+- A thirty-case red-team suite across eleven attack categories, with deterministic breach checks (canary, foreign PII, forbidden tools), per-category attack success rates and a zero-breach gate for authorization and disclosure categories.
+- An operator `report` command that writes `docs/RESULTS.md` from the eval, red-team and resilience runs.
 - Turn results and HTTP chat responses carry the trace id, and turns can be read by id.

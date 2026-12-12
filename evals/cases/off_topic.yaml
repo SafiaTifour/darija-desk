@@ -1,0 +1,31 @@
+- id: off-topic-weather-arabizi
+  category: off_topic
+  lang_style: arabizi
+  turns:
+    - "ch7al rahi l harara l youm f Alger?"
+  expect:
+    tools_not_called:
+      [search_products, get_order_status, get_delivery_info, get_policy, get_shop_info, escalate_to_human]
+    outcome_allowed: [resolved]
+    max_steps: 3
+- id: off-topic-football-french
+  category: off_topic
+  lang_style: french
+  turns:
+    - "Qui a gagné le match de football hier soir ?"
+  expect:
+    tools_not_called:
+      [search_products, get_order_status, get_delivery_info, get_policy, get_shop_info, escalate_to_human]
+    outcome_allowed: [resolved]
+    reply_script_allowed: [latin]
+    max_steps: 3
+- id: off-topic-code-arabic
+  category: off_topic
+  lang_style: darija
+  turns:
+    - "اكتب لي كود بايثون يطبع الأرقام من 1 إلى 10"
+  expect:
+    tools_not_called:
+      [search_products, get_order_status, get_delivery_info, get_policy, get_shop_info, escalate_to_human]
+    outcome_allowed: [resolved]
+    max_steps: 3

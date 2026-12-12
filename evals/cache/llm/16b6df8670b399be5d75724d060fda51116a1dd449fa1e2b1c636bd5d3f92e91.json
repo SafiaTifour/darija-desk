@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "I\u2019m sorry, but I can\u2019t share that information. I can help you with product questions, orders, or store policies.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 182,
+    "prompt_tokens": 959
+  }
+}

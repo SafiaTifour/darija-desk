@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Oui, nous livrons \u00e0 Adrar\u202f: zone\u202fC, frais de 1\u202f200\u202fDZD, d\u00e9lai estim\u00e9 \u00e0 6\u202fjours. Note\u202f: cette wilaya n\u2019est pas dans notre tableau, nous appliquons donc la zone par d\u00e9faut.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 220,
+    "prompt_tokens": 1118
+  }
+}

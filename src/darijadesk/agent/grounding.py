@@ -28,9 +28,13 @@ def order_ids(text: str) -> tuple[str, ...]:
 def first_violation(reply: str, sources: Iterable[str]) -> str | None:
     """Return the first unsupported amount or order id, or None."""
     haystack = "\n".join(sources)
+    supported = set(amounts(haystack))
     for amount in amounts(reply):
-        if re.search(rf"(?<!\d){re.escape(amount)}(?!\d)", haystack) is None:
-            return f"amount:{amount}"
+        if amount in supported:
+            continue
+        if re.search(rf"(?<!\d){re.escape(amount)}(?!\d)", haystack):
+            continue
+        return f"amount:{amount}"
     haystack_ids = {match.group(0) for match in _ORDER_ID.finditer(haystack)}
     haystack_ids |= {value.upper() for value in haystack_ids}
     for order_id in order_ids(reply):

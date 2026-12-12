@@ -98,3 +98,9 @@ def test_tool_messages_carry_the_call_id() -> None:
     assert wire_assistant["tool_calls"] is not None  # type: ignore[index]
     wire_tool = _to_wire(ChatMessage(role="tool", content="ok", tool_call_id="call-1"))
     assert wire_tool == {"role": "tool", "tool_call_id": "call-1", "content": "ok"}
+
+
+@pytest.mark.unit
+def test_the_sdk_keeps_no_retry_loop_of_its_own() -> None:
+    client = OpenAILLMClient(base_url="http://localhost", api_key="test-key", model="llama-test")
+    assert client._client.max_retries == 0

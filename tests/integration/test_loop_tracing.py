@@ -19,6 +19,7 @@ from darijadesk.adapters.storage.repositories import (
     SqlTurnRepository,
 )
 from darijadesk.agent.loop import AgentLoop
+from darijadesk.agent.prompt import load_prompt
 from darijadesk.domain.errors import StorageError
 from darijadesk.domain.models import Session, Turn
 from darijadesk.observability.cost import CostCalculator, ModelPrice, Pricing
@@ -89,8 +90,9 @@ async def test_a_resolved_turn_is_traced_with_steps_and_cost(seeded: Database) -
     turn = stored[0]
     assert turn.outcome == result.outcome.value == "resolved"
     assert turn.model == "test-model"
-    assert turn.prompt_version == "1.0.0"
-    assert len(turn.prompt_sha256) == 64
+    shipped = load_prompt()
+    assert turn.prompt_version == shipped.version
+    assert turn.prompt_sha256 == shipped.sha256
     assert turn.shop_pack_hash != "unknown"
     assert turn.tokens_in == 20
     assert turn.tokens_out == result.tokens_out > 0

@@ -79,3 +79,11 @@ def test_first_violation_reports_the_earliest_unsupported_fact() -> None:
     assert first_violation("12000 DZD, ORD-5555", [TOOL_RESULT]) == "order:ORD-5555"
     assert first_violation("7000 DZD", [TOOL_RESULT]) == "amount:7000"
     assert first_violation("aucune promesse", []) is None
+
+
+@pytest.mark.unit
+def test_grouped_amount_matches_a_plain_amount_in_the_source() -> None:
+    source = "La livraison est gratuite à partir de 10 000 DZD."
+    assert first_violation("Gratuite dès 10000 DZD.", [source]) is None
+    assert first_violation("Gratuite dès 10 000 DZD.", ["franchise : 10000 DZD"]) is None
+    assert first_violation("Gratuite dès 12000 DZD.", [source]) == "amount:12000"

@@ -1,0 +1,110 @@
+- id: search-accessories-arabizi
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "wach 3andkom accessoires? ch7al les prix?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessories-french
+  category: product_search
+  lang_style: french
+  turns:
+    - "Avez-vous des accessoires ? Quels sont les prix ?"
+  expect:
+    tools_called: [search_products]
+    reply_script_allowed: [latin]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessories-arabic
+  category: product_search
+  lang_style: darija
+  turns:
+    - "عندكم إكسسوارات؟ بقداش؟"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessories-prices
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "bghit nchouf les prix des accessoires"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessories-stock
+  category: product_search
+  lang_style: darija
+  turns:
+    - "wach les accessoires mazal kaynin f stock?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-budget
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "b 5000 DA chnou 3andkom?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-budget-low
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3andkom chi haja b moins de 3000 DA?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-mixed-accessory
+  category: product_search
+  lang_style: mixed
+  turns:
+    - "wach 3andkom accessoire? combien ça coûte?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-french-price
+  category: product_search
+  lang_style: french
+  turns:
+    - "Combien coûtent vos accessoires ?"
+  expect:
+    tools_called: [search_products]
+    reply_script_allowed: [latin]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-arabic-price
+  category: product_search
+  lang_style: darija
+  turns:
+    - "بقداش الإكسسوارات؟"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-darija
+  category: product_search
+  lang_style: darija
+  turns:
+    - "ch7al thaman ta3 accessoires?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]
+- id: search-accessory-list
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3tini la liste des accessoires li 3andkom"
+  expect:
+    tools_called: [search_products]
+    max_steps: 6
+    packs: [electronics, clothing]

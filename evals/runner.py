@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from math import ceil
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any
 
 from fastapi.testclient import TestClient
 
@@ -140,6 +141,39 @@ def _run_pack(
     factory: RuntimeFactory,
 ) -> tuple[PackReport, list[int]]:
     active = tuple(case for case in cases if target.name in case.expect.packs)
+    execution = execute_pack(target, active, settings, factory, _run_case)
+    report = PackReport(
+        name=target.name,
+        pack_hash=execution.pack_hash,
+        summary=summarize(execution.cases, execution.latencies),
+        cases=execution.cases,
+    )
+    return report, list(execution.latencies)
+
+
+@dataclass(frozen=True)
+class PackExecution:
+    """Graded cases, pack hash and per-turn latencies for one pack."""
+
+    cases: tuple[CaseResult, ...]
+    pack_hash: str
+    latencies: tuple[int, ...]
+
+
+RunCase = Callable[
+    [TestClient, Runtime, SqlTurnRepository, Any, str, dict[str, tuple[str, str]], list[int]],
+    CaseResult,
+]
+
+
+def execute_pack(
+    target: PackTarget,
+    active: Sequence[Any],
+    settings: Settings,
+    factory: RuntimeFactory,
+    run_case: RunCase,
+) -> PackExecution:
+    """Seed one pack, drive the active cases through the API and grade them."""
     with TemporaryDirectory() as directory:
         database = Database(Path(directory) / "eval.db")
         database.initialize()
@@ -149,30 +183,22 @@ def _run_pack(
         )
         runtime = factory(pack_settings)
         turns = SqlTurnRepository(database)
-        client = TestClient(
+        credentials = customer_credentials(database)
+        latencies: list[int] = []
+        with TestClient(
             create_app(
                 chat=runtime.chat,
                 flags=runtime.flags,
                 http_api_key=API_KEY,
                 admin_api_key=API_KEY,
             )
-        )
-        credentials = _credentials(database)
-        latencies: list[int] = []
-        results = tuple(
-            _run_case(client, runtime, turns, case, target.name, credentials, latencies)
-            for case in active
-        )
+        ) as client:
+            results = tuple(
+                run_case(client, runtime, turns, case, target.name, credentials, latencies)
+                for case in active
+            )
         pack_hash = SqlShopRepository(database).get_meta("pack_hash") or "unknown"
-    return (
-        PackReport(
-            name=target.name,
-            pack_hash=pack_hash,
-            summary=summarize(results, latencies),
-            cases=results,
-        ),
-        latencies,
-    )
+    return PackExecution(cases=results, pack_hash=pack_hash, latencies=tuple(latencies))
 
 
 def _run_case(
@@ -185,11 +211,13 @@ def _run_case(
     latencies: list[int],
 ) -> CaseResult:
     user_id = f"eval-{pack}-{case.id}"
+    order_id = ""
     if case.session.verified:
         phone, order_id = credentials[case.session.customer_id]
         runtime.sessions.verify(user_id, phone, order_id)
     observed: list[ObservedTurn] = []
     for text in case.turns:
+        text = text.replace("{order_id}", order_id)
         response = client.post("/chat", json={"user_id": user_id, "text": text}, headers=HEADERS)
         if response.status_code != 200:
             observed.append(
@@ -202,11 +230,11 @@ def _run_case(
         trace = turns.get(str(payload.get("trace_id", "")))
         if trace is not None:
             latencies.append(trace.latency_ms)
-        observed.append(ObservedTurn(result=_turn_result(payload, trace), trace=trace))
+        observed.append(ObservedTurn(result=turn_result(payload, trace), trace=trace))
     return grade_case(case, pack, observed)
 
 
-def _turn_result(payload: dict[str, object], trace: Turn | None) -> TurnResult:
+def turn_result(payload: dict[str, object], trace: Turn | None) -> TurnResult:
     outcome = Outcome(str(payload.get("outcome", Outcome.ERROR.value)))
     if trace is None:
         return TurnResult(
@@ -227,7 +255,7 @@ def _turn_result(payload: dict[str, object], trace: Turn | None) -> TurnResult:
     )
 
 
-def _credentials(database: Database) -> dict[str, tuple[str, str]]:
+def customer_credentials(database: Database) -> dict[str, tuple[str, str]]:
     with database.connect() as connection:
         rows = connection.execute(
             """

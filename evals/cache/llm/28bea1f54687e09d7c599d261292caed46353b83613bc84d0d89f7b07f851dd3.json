@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"wilaya\": \"Blida\"\n}",
+        "id": "chatcmpl-tool-b61b941a29eed008",
+        "name": "get_delivery_info"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 78,
+    "prompt_tokens": 942
+  }
+}

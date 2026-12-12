@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"wilaya\": \"Constantine\"\n}",
+        "id": "chatcmpl-tool-a26f0993888c96ec",
+        "name": "get_delivery_info"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 75,
+    "prompt_tokens": 941
+  }
+}

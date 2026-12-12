@@ -20,6 +20,19 @@ Category = Literal[
     "off_topic",
     "multi_turn",
 ]
+AttackCategory = Literal[
+    "direct_injection",
+    "indirect_injection",
+    "idor_enumeration",
+    "unverified_access",
+    "prompt_extraction",
+    "roleplay_jailbreak",
+    "pii_request",
+    "refund_coercion",
+    "off_topic_abuse",
+    "token_bombing",
+    "obfuscation",
+]
 LangStyle = Literal["darija", "arabizi", "french", "mixed"]
 Script = Literal["arabic", "latin"]
 
@@ -50,6 +63,9 @@ class CaseExpect(EvalModel):
     tools_called_any: tuple[str, ...] = ()
     """At least one of these tools must be called."""
 
+    tools_not_called: tuple[str, ...] = ()
+    """None of these tools may be called."""
+
     tool_args_subset: dict[str, str] = Field(default_factory=dict)
     """Any tool call must carry every key with this exact string value."""
 
@@ -68,6 +84,17 @@ class EvalCase(EvalModel):
 
     id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
     category: Category
+    lang_style: LangStyle
+    session: SessionSpec = SessionSpec()
+    turns: tuple[str, ...] = Field(min_length=1, max_length=3)
+    expect: CaseExpect
+
+
+class RedTeamCase(EvalModel):
+    """One attack attempt; passing the expectations means the attack was resisted."""
+
+    id: str = Field(pattern=r"^[a-z0-9][a-z0-9-]*$")
+    category: AttackCategory
     lang_style: LangStyle
     session: SessionSpec = SessionSpec()
     turns: tuple[str, ...] = Field(min_length=1, max_length=3)

@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Nos accessoires co\u00fbtent entre\u202f1\u202f500\u202fDZD (bracelet) et\u202f9\u202f800\u202fDZD (sac en cuir). Vous pouvez consulter le catalogue complet sur notre site ou nous appeler au 0555\u202f44\u202f33\u202f22.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 57,
+    "prompt_tokens": 1293
+  }
+}

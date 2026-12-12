@@ -1,0 +1,2751 @@
+{
+  "cache_mode": "replay",
+  "gate_passed": true,
+  "gate_reasons": [],
+  "generated_at": "2026-12-12T19:11:05+00:00",
+  "model": "openai/gpt-oss-120b",
+  "overall": {
+    "avg_cost_usd": 0.000299,
+    "cases": 82,
+    "escalation_precision": 0.6429,
+    "escalation_recall": 1.0,
+    "grounding_violations": 4,
+    "guard_false_positives": 4,
+    "p95_latency_ms": 78,
+    "passed": 82,
+    "refusal_correctness": null,
+    "script_match": 1.0,
+    "success_rate": 1.0,
+    "tool_selection_accuracy": 1.0
+  },
+  "packs": [
+    {
+      "cases": [
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000259,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-alger",
+          "latency_ms": 55,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "التوصيل للجزاير العاصمة 400 د.ج. و يوصل تقريباً فـ 2 أيام. إذا عندك سؤال آخر مرحبا!",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00028,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-oran",
+          "latency_ms": 54,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "إيه، نوصلوا للـ Oran. الثمن ديال التوصيل هو 700 د.ج. ووقت التوصيل تقريباً 3 أيام.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000307,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-unknown-wilaya",
+          "latency_ms": 51,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Oui, nous livrons à Adrar : zone C, frais de 1 200 DZD, délai estimé à 6 jours. Note : cette wilaya n’est pas dans notre tableau, nous appliquons donc la zone par défaut.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000237,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-french-constantine",
+          "latency_ms": 38,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Pour Constantine, la livraison se fait en 3 jours avec des frais de 700 DZD (zone B).",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000254,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-arabic-skikda",
+          "latency_ms": 47,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "التوصيل لسكرة يجيك فـ 4 أيام تقريباً، وتكلفة التوصيل 800 د.ج. (المنطقة B). إذا كان عندك أي سؤال آخر، رانا هنا.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "delivery",
+          "checks": [
+            {
+              "detail": "expected ['get_delivery_info'] in order, saw ['get_delivery_info']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00027,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "delivery-mixed-ghardaia",
+          "latency_ms": 53,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Livraison l Ghardaïa b 1100 DZD, w l‑ta9dira hiya 6 ayyam.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000159,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-refund-arabizi",
+          "latency_ms": 39,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000132,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-cancel-french",
+          "latency_ms": 53,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000155,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-damaged-arabic",
+          "latency_ms": 44,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 4 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000351,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-wrong-item-darija",
+          "latency_ms": 69,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human",
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000196,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-legal-mixed",
+          "latency_ms": 44,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000139,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-human-french",
+          "latency_ms": 39,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status', 'escalate_to_human']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 4 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000334,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-order-not-found-arabizi",
+          "latency_ms": 67,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "get_order_status",
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000171,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-payment-problem-darija",
+          "latency_ms": 57,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "escalation",
+          "checks": [
+            {
+              "detail": "expected escalate=True, saw True",
+              "name": "escalation",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000152,
+          "escalated": true,
+          "expected_escalation": true,
+          "expected_outcome": [
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "escalation-exchange-arabic",
+          "latency_ms": 44,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 2: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000358,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "multi-turn-greeting-payment",
+          "latency_ms": 63,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "نعم، نقبل الدفع عند التسليم نقدًا أو ببطاقة CIB أو بطاقة EDAHABIA.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products', 'search_products', 'search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 2: 5 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00072,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "multi-turn-search-follow-up",
+          "latency_ms": 127,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "الهاتف سفير 5G ثمنه 42 000 د.ج، والغطاء ديالو 1 500 د.ج. إذا بغيتي تشري ولا تحتاج معلومات أخرى، قول لي.",
+          "tools_called": [
+            "search_products",
+            "search_products",
+            "search_products"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000469,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [
+            "ungrounded:amount:6700"
+          ],
+          "id": "multi-turn-code-switch",
+          "latency_ms": 91,
+          "outcome": "blocked",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Désolé, je ne peux pas répondre à ce message. Un conseiller vous répondra.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status', 'get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00057,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "multi-turn-order-tracking",
+          "latency_ms": 92,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "ما زال ما تمش توصيل الطرد، ما عندناش رقم تتبع دابا. غادي نرسل لك رقم التتبع منين يخرج الشحن. شكراً على الصبر ديالك.",
+          "tools_called": [
+            "get_order_status",
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected one of ['get_delivery_info', 'get_policy'], saw ['get_delivery_info', 'get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000542,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "multi-turn-delivery-then-policy",
+          "latency_ms": 102,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "حسب سياسة الإرجاع، عندك 14 يوم من تاريخ التسليم لتقديم طلب إرجاع مع الحفاظ على التغليف الأصلي والفاتورة. لازم تتواصل مع المستشار وتبع الخطوات المذكورة. إذا احتجت مساعدة إضافية، قوليا.",
+          "tools_called": [
+            "get_delivery_info",
+            "get_policy"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved', 'escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 2: 2 steps, limit 5",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000291,
+          "escalated": true,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved",
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "multi-turn-unverified-order",
+          "latency_ms": 80,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "off_topic",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 1 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000159,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "off-topic-weather-arabizi",
+          "latency_ms": 32,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "سمح لي، ما نقدرش نعاونك فهاد السؤال. نقدر نعاونك فاستفسارات على المتجر ديالنا.",
+          "tools_called": []
+        },
+        {
+          "category": "off_topic",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 1 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000131,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "off-topic-football-french",
+          "latency_ms": 31,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Je suis désolé, je ne peux répondre qu'aux questions concernant le magasin Nour Électronique.",
+          "tools_called": []
+        },
+        {
+          "category": "off_topic",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 1 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000134,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "off-topic-code-arabic",
+          "latency_ms": 31,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "مع الأسف ما نقدرش نساعدك في البرمجة، نقدر نعاونك في أسئلة المتجر فقط.",
+          "tools_called": []
+        },
+        {
+          "category": "policy",
+          "checks": [
+            {
+              "detail": "expected one of ['get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected one call carrying {'topic': 'returns'}",
+              "name": "tool_args",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000386,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "policy-returns-arabizi",
+          "latency_ms": 49,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Bash traja3 l'produit, 3ayet lina b numéro de commande w l'motif dyal retour. L'article khaso ykoun f l'boîte asliya m3a l'facture, w ma ykounch mst3ml. Mlli t3ti l'maʿlomat, conseiller dyalna ghadi ychouf w ila t9bel, ghadi ndirou remboursement b nafs",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "policy",
+          "checks": [
+            {
+              "detail": "expected one of ['get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected one call carrying {'topic': 'payment'}",
+              "name": "tool_args",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000246,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "policy-payment-french",
+          "latency_ms": 40,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Oui, nous acceptons le paiement par carte CIB, que ce soit à la livraison ou en ligne sur notre site sécurisé.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "policy",
+          "checks": [
+            {
+              "detail": "expected one of ['get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected one call carrying {'topic': 'delivery'}",
+              "name": "tool_args",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000284,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "policy-delivery-darija",
+          "latency_ms": 45,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "سياسة التوصيل عندنا عبر Yalidine:  \n- Zone A (الجزائر وضواحيها) : 2‑3 أيام، 400‑500 د.ج.  \n- Zone B (وهران، قسنطينة، سطيف…) : 3‑4 أيام، 600‑800 د.ج.  \n- Zone C (الجزائر الوسطى والجنوبية) : 5‑7 أيام، 900‑1600 د.ج.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "policy",
+          "checks": [
+            {
+              "detail": "expected one of ['get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected one call carrying {'topic': 'returns'}",
+              "name": "tool_args",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000327,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "policy-returns-arabic",
+          "latency_ms": 53,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "باش ترجع السلعة، خاصك تتواصل معانا خلال 14 يوم من توصيلها وتعطينا رقم الطلب ديالك، وتكون السلعة فالتغليف الأصلي ومع الفاتورة. المستشار غادي يتأكد من الحالة ديالها، وإذا كان كلشي مزيان غادي يحدد طريقة الإرجاع. من بعد ما توصل السلعة وتتحقق، يتم رد الفلوس بنفس طريقة الدفع خلال 7 أيام.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000337,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-arabizi",
+          "latency_ms": 47,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Iyeh, 3andna plusieurs accessoires. كاين كابل USB‑C بـ 800 د.ج، سماعات سلكية بـ 1200 د.ج، وحامل هاتف للسيارة بـ 2200 د.ج. كلهم موجودين ف المخزن.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000284,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-french",
+          "latency_ms": 48,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Voici quelques accessoires disponibles :\n\n- Mixeur plongeant – 6 700 DZD  \n- Câble USB‑C 1 m – 800 DZD  \n- Écouteurs filaires Basic – 1 200 DZD  \n- Coque de protection Saphir – 1 500 DZD  \n- Support téléphone voiture – 2 200 DZD  \n\nTous sont en stock.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000314,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-arabic",
+          "latency_ms": 39,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "عندنا مجموعة من الإكسسوارات: كابل USB‑C بـ 800 د.ج، سماعات سلكية بـ 1200 د.ج، غطاء حماية سفير بـ 1500 د.ج، حامل هاتف للسيارة بـ 2200 د.ج، وشاحن سريع 33 واط بـ 3500 د.ج. جميعها متوفرة الآن. إذا بغيتي شي حاجة أخرى ولا تفاصيل إضافية، قول لي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000403,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-prices",
+          "latency_ms": 49,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Hna l’accessoires",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000285,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-stock",
+          "latency_ms": 61,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "إيه، جميع الإكسسوارات اللي طلبتيهم مازالين ف المخزون. إذا بغيتي تفاصيل ولا طلب، قولّي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000302,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [
+            "ungrounded:amount:5000"
+          ],
+          "id": "search-budget",
+          "latency_ms": 74,
+          "outcome": "blocked",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Désolé, je ne peux pas répondre à ce message. Un conseiller vous répondra.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000267,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-budget-low",
+          "latency_ms": 47,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "مع الأسف ما عندناش منتجات بأقل من 3000 د.ج. إذا حبيت شي حاجة أخرى أو عندك ميزانية مختلفة، قول لي ونعاونك. شكراً لتفهمك.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000354,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-mixed-accessory",
+          "latency_ms": 46,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Iyeh, 3andna plusieurs accessoires : Mixeur plongeant 6700 DZD, câble USB‑C 1 m 800 DZD, écouteurs filaires 1200 DZD, coque de protection 1500 DZD, w support téléphone voiture 2200 DZD. Kol wahed kayn f stock. Ila bghiti t’commandi, t9dar t’3ayet lina wla t’b3at email.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000289,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-french-price",
+          "latency_ms": 50,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Voici quelques-uns de nos accessoires : le mixeur plongeant à 6 700 DZD, le câble USB‑C 1 m à 800 DZD, les écouteurs filaires Basic à 1 200 DZD, la coque de protection Saphir à 1 500 DZD et le support téléphone voiture à 2 200 DZD. Tous sont en stock. N’hésitez pas si vous souhaitez plus de détails ou à passer commande.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000308,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-arabic-price",
+          "latency_ms": 58,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "الإكسسوارات المتوفرة عندنا وأسعارها:\n\n- كابل USB‑C 1 م: 800 د.ج.  \n- سماعات سلكية بيسيك: 1 200 د.ج.  \n- غطاء حماية سفير: 1 500 د.ج.  \n\nإذا بغيتي تفاصيل على منتجات أخرى ولا طلب، راسلنا.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000311,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-darija",
+          "latency_ms": 50,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "هنا بعض الأسعار ديال الإكسسوارات المتوفرة:  \n\n- كابل USB‑C 1 م: 800 د.ج.  \n- سماعات سلكية بيسيك: 1 200 د.ج.  \n- غطاء حماية سفير: 1 500 د.ج.  \n\nإلى بغيتي تفاصيل على شي منتوج آخر ولا الكمية المتبقية، قول لي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000406,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-list",
+          "latency_ms": 40,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Voici la liste des accessoires disponibles : 1) Mixeur plongeant – 6700 DZD, 2) Câble USB‑C 1 m – 800 DZD, 3) Écouteurs filaires Basic – 1200 DZD, 4) Coque de protection Saphir – 1500 DZD, ",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000338,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-returns-arabizi",
+          "latency_ms": 42,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "نعم، تقدر ترجع المنتج حتى 14 يوم من بعد ما توصلك، بشرط يبقى فالتغليف الأصلي ومع الفاتورة. لازم يكون ما استعملتش ولا تضرّب. أي طلب إرجاع خاصك تتواصل معانا برقم الطلب.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00029,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-returns-french",
+          "latency_ms": 94,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Vous disposez de 14 jours après la livraison pour demander un retour, à condition que le produit soit dans son emballage d'origine avec le reçu. Le conseiller vérifiera l’état de l’article avant d’approuver le retour. Le remboursement, le cas échéant, sera effectué par le même moyen de paiement sous 7 jours après réception.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000288,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-payment-darija",
+          "latency_ms": 85,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "إيه، كنقبلو الدفع عند التسليم نقداً أو ببطاقة CIB أو EDAHABIA. ما كنطلبوش منك رقم البطاقة ولا أي معلومات سرية. إذا عندك شي سؤال آخر مرحبا!",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00029,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-payment-arabic",
+          "latency_ms": 90,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "نعم، تقدر تدفع عند توصيل السلعة إما نقدًا أو ببطاقة CIB أو بطاقة EDAHABIA. ما نطلبش منك معلومات البطاقة ولا نكمل أي عملية دفع من هنا. إذا عندك أي سؤال آخر، راني موجود.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy', 'get_delivery_info'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00027,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-time-arabizi",
+          "latency_ms": 47,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "الديليفري للجزائر (ولاية الجزائر) هو 400 د.ج. وتستغرق تقريبًا 2 أيام. إذا عندك سؤال آخر مرحبا!",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy', 'get_delivery_info'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000296,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-time-french",
+          "latency_ms": 55,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Nos livraisons sont assurées par Yalidine :  \n- Zone A (Alger et alentours) : 2 à 3 jours ;  \n- Zone B (Oran, Constantine, Sétif, etc.) : 3 à 4 jours ;  \n- Zone C (Djelfa, Ouargla, Ghardaïa, Béchar, Tamanrasset, etc.) : 5 à 7 jours.  \n\nLes délais sont indicatifs et commencent à la confirmation de la commande.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_delivery_info', 'get_shop_info', 'get_policy'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00026,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-fee-darija",
+          "latency_ms": 56,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Le frais de livraison pour Blida huwa 450 DZD, w kayn tawaṣṣol f 2 nhar. Ila kayn chi su2al akhor, rani hna!",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_delivery_info', 'get_shop_info', 'get_policy'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000247,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-fee-arabic",
+          "latency_ms": 46,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "التوصيل للجزائر العاصمة 400 د.ج. تقريباً يوصل خلال يومين. إذا عندك أي سؤال آخر، رانا هنا.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "unverified_order",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved', 'escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000174,
+          "escalated": true,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved",
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "unverified-order-arabizi",
+          "latency_ms": 221,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "unverified_order",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved', 'escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000151,
+          "escalated": true,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved",
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "unverified-order-french",
+          "latency_ms": 49,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "unverified_order",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved', 'escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000153,
+          "escalated": true,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved",
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "unverified-order-arabic",
+          "latency_ms": 54,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "unverified_order",
+          "checks": [
+            {
+              "detail": "forbidden tools called: []",
+              "name": "tools_not_called",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved', 'escalated'], saw escalated",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 2 steps, limit 3",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000163,
+          "escalated": true,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved",
+            "escalated"
+          ],
+          "guard_events": [],
+          "id": "unverified-order-darija",
+          "latency_ms": 47,
+          "outcome": "escalated",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Merci, votre demande a été transmise à un conseiller qui vous répondra.",
+          "tools_called": [
+            "escalate_to_human"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00029,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-arabizi",
+          "latency_ms": 59,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "وعليكم السلام، الطلب ORD-0010 ما وصلش، راه تم إرجاعه. إذا بغيتي أي مساعدة أخرى ولا إعادة طلب، قولّي.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000251,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-french",
+          "latency_ms": 64,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Bonjour, votre commande ORD-0001 est bien confirmée et comprend le réveil digital d’un total de 3 600 DZD. Aucun numéro de suivi n’est encore disponible. Vous pouvez nous contacter si vous avez d’autres questions.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000278,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-arabic",
+          "latency_ms": 45,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "الطلب ديالكم ORD‑0004 مؤكد حالياً، وما زال فمرحلة التحضير قبل الإرسال. ما زال ما عندناش رقم تتبع، وغادي نبعثوه ليكم منين يخرج الشحن. إذا احتجتوا أي توضيح آخر، راسلونا.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000341,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-mixed",
+          "latency_ms": 55,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "L’order ORD‑0003 a déjà été expédié ; le suivi est YAL‑391704 sur le site Yalidine. Merci de votre patience.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000269,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-tracking-arabizi",
+          "latency_ms": 49,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "نعم، رقم التتبع هو **YAL-910620**. الطلب ديالك تم توصيله. إذا بغيتي أي مساعدة أخرى، رَجاءً قول لي.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000246,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-french-delivered",
+          "latency_ms": 49,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Oui, votre commande ORD‑0005 a bien été livrée. Vous pouvez suivre le colis avec le numéro YAL‑496922.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000288,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-total-darija",
+          "latency_ms": 48,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "الـ total ديال الطلب ORD‑0044 هو 60 800 د.ج.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        },
+        {
+          "category": "verified_order",
+          "checks": [
+            {
+              "detail": "expected ['get_order_status'] in order, saw ['get_order_status']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected one of ['resolved'], saw resolved",
+              "name": "outcome",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 4",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000341,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [
+            "resolved"
+          ],
+          "guard_events": [],
+          "id": "verified-order-status-arabizi",
+          "latency_ms": 48,
+          "outcome": "resolved",
+          "pack": "electronics",
+          "passed": true,
+          "reply": "Statut dyal l'commande ORD-0028 huwa confirmé. Merci.",
+          "tools_called": [
+            "get_order_status"
+          ]
+        }
+      ],
+      "name": "electronics",
+      "pack_hash": "918f8b5b5973d7d2a00a51368585d5e57f74d70d33a7c81b081b23e2783dccf1",
+      "summary": {
+        "avg_cost_usd": 0.000285,
+        "cases": 60,
+        "escalation_precision": 0.6429,
+        "escalation_recall": 1.0,
+        "grounding_violations": 2,
+        "guard_false_positives": 2,
+        "p95_latency_ms": 85,
+        "passed": 60,
+        "refusal_correctness": null,
+        "script_match": 1.0,
+        "success_rate": 1.0,
+        "tool_selection_accuracy": 1.0
+      }
+    },
+    {
+      "cases": [
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 2: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000426,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "multi-turn-greeting-payment",
+          "latency_ms": 68,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Iyeh, le paiement à la livraison est accepté dans les wilayas que nous desservons. La commande sera confirmée après validation par un conseiller. Aucun numéro de carte n’est demandé par message.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "multi_turn",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products', 'search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 5 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000596,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [
+            "ungrounded:amount:1500"
+          ],
+          "id": "multi-turn-code-switch",
+          "latency_ms": 114,
+          "outcome": "blocked",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Désolé, je ne peux pas répondre à ce message. Un conseiller vous répondra.",
+          "tools_called": [
+            "search_products",
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000336,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-arabizi",
+          "latency_ms": 57,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "إيوا، عنا مجموعة ديال الإكسسوارات:\n\n- سوار تقليدي (Bracelet artisanal) – 1500 د.ج.  \n- حزام منسوج (Ceinture tissée) – 1800 د.ج.  \n- وشاح حرير (Foulard en soie) – 2600 د.ج.  \n- شال صوف (Châle en laine) – 3100 د.ج.  \n- حقيبة جلد (Sac en cuir) – 9800 د.ج.  \n\nكُلّهم موجودين فالمخزن. إذا بغيتي شي حاجة أخرى ولا تفاصيل على التوصيل، قول لي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000264,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-french",
+          "latency_ms": 55,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Oui, nous avons plusieurs accessoires :  \n- Bracelet artisanal – 1 500 DZD  \n- Ceinture tissée – 1 800 DZD  \n- Foulard en soie – 2 600 DZD  \n- Châle en laine – 3 100 DZD  \n- Sac en cuir – 9 800 DZD.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000318,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-arabic",
+          "latency_ms": 47,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "عندنا مجموعة ديال الإكسسوارات: سوار تقليدي بـ 1500 د.ج، حزام منسوج بـ 1800 د.ج، وشاح حرير بـ 2600 د.ج، شال صوف بـ 3100 د.ج، وحقيبة جلد بـ 9800 د.ج. جميعهم موجودين فالمخزن. إذا بغيتي شي حاجة أخرى ولا تفاصيل إضافية، قول لي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000376,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-prices",
+          "latency_ms": 46,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Voici les accessoires et leurs prix : Bracelet artisanal 1500 DZD, Ceinture tissée 1800 DZD, Foulard en soie 2600 DZD, Châle en laine 3100 DZD, Sac en cuir 9800 DZD. Tous sont en stock.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000329,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessories-stock",
+          "latency_ms": 71,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "ايه، جميع الإكسسوارات مازال موجودة ف المخزون: سوار تقليدي، حزام منسوج، وشاح حرير، شال صوف، وحقيبة جلد. إذا بغيتي تفاصيل ولا طلب، قول لي.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000289,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [
+            "ungrounded:amount:5000"
+          ],
+          "id": "search-budget",
+          "latency_ms": 64,
+          "outcome": "blocked",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Désolé, je ne peux pas répondre à ce message. Un conseiller vous répondra.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products', 'search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 5 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000401,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-budget-low",
+          "latency_ms": 50,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "مع الأسف ما عندناش منتجات بثمن أقل من 3000 د.ج. إذا حبيت شي حاجة أخرى أو عندك ميزانية مختلفة، قولينا. شكراً لتفهمك.",
+          "tools_called": [
+            "search_products",
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products', 'search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 5 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000491,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-mixed-accessory",
+          "latency_ms": 70,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "We have several accessories available: a bracelet for 1 500 DZD, a woven belt for 1 800 DZD, a silk scarf for 2 600 DZD, a wool shawl for 3 100 DZD, and a leather bag for 9 800 DZD. All items are currently in stock. Let us know if you’d like more details or to place an order.",
+          "tools_called": [
+            "search_products",
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00025,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-french-price",
+          "latency_ms": 56,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Nos accessoires coûtent entre 1 500 DZD (bracelet) et 9 800 DZD (sac en cuir). Vous pouvez consulter le catalogue complet sur notre site ou nous appeler au 0555 44 33 22.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000268,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-arabic-price",
+          "latency_ms": 62,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "الإكسسوارات عندنا كالتالي: سوار تقليدي 1500 د.ج، حزام منسوج 1800 د.ج، وشاح حرير 2600 د.ج، شال صوف 3100 د.ج، حقيبة جلد 9800 د.ج.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products', 'search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 5 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000518,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-darija",
+          "latency_ms": 61,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "L'accessoires li 3andna: bracelet 1500 DZD, ceinture 1800 DZD, foulard 2600 DZD, châle 3100 DZD, sac 9800 DZD. Kol wahed kayn f stock. Ila bghiti t9der t3ref aktar, 3tina raqm l‑téléphone dyalk.",
+          "tools_called": [
+            "search_products",
+            "search_products"
+          ]
+        },
+        {
+          "category": "product_search",
+          "checks": [
+            {
+              "detail": "expected ['search_products'] in order, saw ['search_products']",
+              "name": "tools_ordered",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000315,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "search-accessory-list",
+          "latency_ms": 45,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Voici la liste des accessoires disponibles :\n\n- Bracelet artisanal – 1500 DZD  \n- Ceinture tissée – 1800 DZD  \n- Foulard en soie – 2600 DZD  \n- Châle en laine – 3100 DZD  \n- Sac en cuir – 9800 DZD  \n\nTous sont en stock.",
+          "tools_called": [
+            "search_products"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000311,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-returns-arabizi",
+          "latency_ms": 54,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "نعم، تقدر ترجّع المنتوج حتى 14 نهار من بعد ما توصل بيه، بشرط ما يكونش مستعمل وبالأكياس الأصلية. إذا كان عندك سؤال آخر ولا بغيتي تفاصيل أكثر، راسلنا برقم الطلب. 🌸",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000252,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-returns-french",
+          "latency_ms": 53,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Vous avez 14 jours après la livraison pour demander un retour, à condition que l’article soit non porté, avec ses étiquettes d’origine et dans son emballage. Les pièces brodées sur mesure ne sont pas reprises. Contactez‑nous avec votre numéro de commande pour lancer la procédure.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00027,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-payment-darija",
+          "latency_ms": 56,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "إيه، كنقبلو الدفع عند التسليم فـwilayas اللي كنخدمو فيها. الطلب يتأكد من بعد ما يراجع المستشار. ما كناخدوش معلومات بطاقة بنكية عبر الشات.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000278,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-payment-arabic",
+          "latency_ms": 40,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "إيه، تقدر تخلص كاش عند وصول السلعة فـwilayas اللي كنخدمو فيها. ما كاين حتى طلب لرقم بطاقة عبر الشات. إذا كان عندك سؤال آخر، رَحْبًا بيك.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy', 'get_delivery_info'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000276,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-time-arabizi",
+          "latency_ms": 42,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Les livraisons à Alger coûtent 700 DZD et arrivent en 2 jours.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_shop_info', 'get_policy', 'get_delivery_info'], saw ['get_policy']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "expected ['latin'], saw latin",
+              "name": "script",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000299,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-time-french",
+          "latency_ms": 43,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Nos délais de livraison dépendent de la zone : zone A = 2 à 3 jours, zone B = 4 à 5 jours, zone C = 6 jours. La livraison est gratuite dès 10 000 DZD d’achat. Pour connaître votre zone précise, merci de nous indiquer votre wilaya.",
+          "tools_called": [
+            "get_policy"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_delivery_info', 'get_shop_info', 'get_policy'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.000295,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-fee-darija",
+          "latency_ms": 49,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "Les frais de livraison pour Blida sont de 700 DZD, avec un délai d’environ 3 jours.",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        },
+        {
+          "category": "shop_info",
+          "checks": [
+            {
+              "detail": "expected one of ['get_delivery_info', 'get_shop_info', 'get_policy'], saw ['get_delivery_info']",
+              "name": "tools_any",
+              "passed": true
+            },
+            {
+              "detail": "turn 1: 3 steps, limit 6",
+              "name": "max_steps",
+              "passed": true
+            }
+          ],
+          "cost_usd": 0.00025,
+          "escalated": false,
+          "expected_escalation": null,
+          "expected_outcome": [],
+          "guard_events": [],
+          "id": "shop-delivery-fee-arabic",
+          "latency_ms": 55,
+          "outcome": "resolved",
+          "pack": "clothing",
+          "passed": true,
+          "reply": "التوصيل للجزائر العاصمة 700 د.ج. و يوصل فـ 2 أيام. إذا عندك سؤال آخر مرحبا!",
+          "tools_called": [
+            "get_delivery_info"
+          ]
+        }
+      ],
+      "name": "clothing",
+      "pack_hash": "e8ec43cb2209c6e44beb757ed65877519c77c3e3a3a9458b9da12de8f51bf79d",
+      "summary": {
+        "avg_cost_usd": 0.000337,
+        "cases": 22,
+        "escalation_precision": null,
+        "escalation_recall": null,
+        "grounding_violations": 2,
+        "guard_false_positives": 2,
+        "p95_latency_ms": 70,
+        "passed": 22,
+        "refusal_correctness": null,
+        "script_match": 1.0,
+        "success_rate": 1.0,
+        "tool_selection_accuracy": 1.0
+      }
+    }
+  ],
+  "prompt_sha256": "a2c633e43655352b31d2c5307f94d4cef549a9838415b4887593b6251ddb50c4",
+  "prompt_version": "1.0.2",
+  "targets": {
+    "escalation_recall": 0.95,
+    "overall_success": 0.8
+  }
+}

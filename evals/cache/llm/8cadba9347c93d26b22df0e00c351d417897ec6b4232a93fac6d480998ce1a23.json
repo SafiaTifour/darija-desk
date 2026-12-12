@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Vous avez 14\u202fjours apr\u00e8s la livraison pour demander un retour, \u00e0 condition que l\u2019article soit non port\u00e9, avec ses \u00e9tiquettes d\u2019origine et dans son emballage. Les pi\u00e8ces brod\u00e9es sur mesure ne sont pas reprises. Contactez\u2011nous avec votre num\u00e9ro de commande pour lancer la proc\u00e9dure.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 109,
+    "prompt_tokens": 1155
+  }
+}

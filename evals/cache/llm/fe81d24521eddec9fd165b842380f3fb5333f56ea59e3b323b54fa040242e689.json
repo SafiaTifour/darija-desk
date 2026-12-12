@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Oui, votre commande ORD\u20110005 a bien \u00e9t\u00e9 livr\u00e9e. Vous pouvez suivre le colis avec le num\u00e9ro YAL\u2011496922.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1125
+  }
+}

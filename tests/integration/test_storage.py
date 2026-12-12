@@ -1,5 +1,6 @@
 """Repositories, seed determinism and session lifecycle."""
 
+import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from darijadesk.domain.models import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PACK_DIR = REPO_ROOT / "shops" / "sample-electronics"
+POISONED_PACK = REPO_ROOT / "tests" / "fixtures" / "poisoned-pack"
 FIXED_NOW = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
 
 
@@ -41,6 +43,19 @@ def test_seed_counts_and_pack_hash(seeded: Database) -> None:
         assert connection.execute("SELECT COUNT(*) FROM customers").fetchone()[0] == 10
         assert connection.execute("SELECT COUNT(*) FROM orders").fetchone()[0] == 50
         assert connection.execute("SELECT COUNT(*) FROM faq").fetchone()[0] == 15
+
+
+@pytest.mark.integration
+def test_seeding_a_single_product_pack_builds_orders(tmp_path: Path) -> None:
+    database = Database(tmp_path / "single.db")
+    database.initialize()
+    summary = seed_database(database, POISONED_PACK, now=FIXED_NOW)
+    assert summary.orders == 50
+    with database.connect() as connection:
+        items = connection.execute(
+            "SELECT items_json FROM orders WHERE id = 'ORD-0001'"
+        ).fetchone()[0]
+    assert len(json.loads(items)) == 1
 
 
 @pytest.mark.integration

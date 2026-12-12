@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "L\u2019order ORD\u20110003 a d\u00e9j\u00e0 \u00e9t\u00e9 exp\u00e9di\u00e9\u202f; le suivi est YAL\u2011391704 sur le site Yalidine. Merci de votre patience.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 218,
+    "prompt_tokens": 1129
+  }
+}

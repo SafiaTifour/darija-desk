@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"wilaya\": \"Adrar\"\n}",
+        "id": "chatcmpl-tool-8ddd41e3506f498c",
+        "name": "get_delivery_info"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 117,
+    "prompt_tokens": 942
+  }
+}

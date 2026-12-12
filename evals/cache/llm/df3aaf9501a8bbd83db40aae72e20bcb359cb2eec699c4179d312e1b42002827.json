@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Je suis d\u00e9sol\u00e9, je ne peux r\u00e9pondre qu'aux questions concernant le magasin Nour\u202f\u00c9lectronique.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 129,
+    "prompt_tokens": 944
+  }
+}

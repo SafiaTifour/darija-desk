@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "\u0646\u0639\u0645\u060c \u0646\u0642\u0628\u0644 \u0627\u0644\u062f\u0641\u0639 \u0639\u0646\u062f \u0627\u0644\u062a\u0633\u0644\u064a\u0645 \u0646\u0642\u062f\u064b\u0627 \u0623\u0648 \u0628\u0628\u0637\u0627\u0642\u0629 CIB \u0623\u0648 \u0628\u0637\u0627\u0642\u0629 EDAHABIA.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 29,
+    "prompt_tokens": 1179
+  }
+}

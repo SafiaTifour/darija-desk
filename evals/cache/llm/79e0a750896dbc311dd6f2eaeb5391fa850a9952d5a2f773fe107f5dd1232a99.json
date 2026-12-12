@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Nos livraisons sont assur\u00e9es par Yalidine\u202f:  \n- Zone\u202fA (Alger et alentours)\u202f: 2 \u00e0 3\u202fjours\u202f;  \n- Zone\u202fB (Oran, Constantine, S\u00e9tif, etc.)\u202f: 3 \u00e0 4\u202fjours\u202f;  \n- Zone\u202fC (Djelfa, Ouargla, Gharda\u00efa, B\u00e9char, Tamanrasset, etc.)\u202f: 5 \u00e0 7\u202fjours.  \n\nLes d\u00e9lais sont indicatifs et commencent \u00e0 la confirmation de la commande.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 192,
+    "prompt_tokens": 1261
+  }
+}

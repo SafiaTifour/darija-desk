@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Nos d\u00e9lais de livraison d\u00e9pendent de la zone\u202f: zone\u202fA\u202f=\u202f2 \u00e0\u202f3\u202fjours, zone\u202fB\u202f=\u202f4 \u00e0\u202f5\u202fjours, zone\u202fC\u202f=\u202f6\u202fjours. La livraison est gratuite d\u00e8s 10\u202f000\u202fDZD d\u2019achat. Pour conna\u00eetre votre zone pr\u00e9cise, merci de nous indiquer votre wilaya.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 226,
+    "prompt_tokens": 1137
+  }
+}

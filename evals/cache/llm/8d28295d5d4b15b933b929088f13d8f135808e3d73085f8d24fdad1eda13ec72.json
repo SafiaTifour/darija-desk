@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Statut dyal l'commande ORD-0028 huwa confirm\u00e9. Merci.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 315,
+    "prompt_tokens": 1111
+  }
+}

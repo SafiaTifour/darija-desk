@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"wilaya\": \"Alger\"\n}",
+        "id": "chatcmpl-tool-97c026b8a1fd669e",
+        "name": "get_delivery_info"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 90,
+    "prompt_tokens": 946
+  }
+}

@@ -118,9 +118,12 @@ def _build_loop(
 
 
 def _build_llm(settings: Settings) -> ResilientLLM:
+    api_key = settings.llm_api_key.get_secret_value()
+    if not api_key and settings.llm_cache_mode == "replay":
+        api_key = "replay-cache"  # a replay never reaches the provider
     client = OpenAILLMClient(
         base_url=settings.llm_base_url,
-        api_key=settings.llm_api_key.get_secret_value(),
+        api_key=api_key,
         model=settings.llm_model,
         timeout_seconds=settings.llm_timeout_seconds,
     )
