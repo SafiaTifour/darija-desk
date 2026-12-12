@@ -45,7 +45,8 @@ dev = [
 path = "src/darijadesk/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/darijadesk"]
+packages = ["src/darijadesk", "evals"]
+exclude = ["evals/cache", "evals/results"]
 
 [tool.ruff]
 line-length = 100
