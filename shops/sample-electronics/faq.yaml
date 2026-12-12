@@ -1,0 +1,48 @@
+- id: faq-delivery-time
+  question: Combien de temps prend la livraison ?
+  answer: "Zone A : 2 à 3 jours. Zone B : 3 à 4 jours. Zone C : 5 à 7 jours. Le délai part de la confirmation de la commande."
+  tags: [delivery]
+- id: faq-delivery-fee
+  question: Quels sont les frais de livraison ?
+  answer: "Zone A : 400 à 500 DA. Zone B : 600 à 800 DA. Zone C : 900 à 1600 DA. Le montant exact dépend de la wilaya."
+  tags: [delivery]
+- id: faq-payment-methods
+  question: Quels moyens de paiement acceptez-vous ?
+  answer: "Paiement à la livraison en espèces, carte CIB et carte EDAHABIA. Le paiement en ligne se fait sur la page sécurisée de la boutique."
+  tags: [payment]
+- id: faq-returns
+  question: Comment retourner un article ?
+  answer: "Un retour est possible sous 14 jours avec l'emballage d'origine et le reçu. Un conseiller vérifie le motif avant toute suite. L'assistant ne traite pas les retours lui-même."
+  tags: [returns]
+- id: faq-warranty
+  question: Y a-t-il une garantie sur les téléphones ?
+  answer: "Les téléphones neufs ont une garantie boutique de 6 mois contre les défauts de fabrication. La garantie ne couvre pas la casse ni les dommages liés à l'eau."
+  tags: [warranty]
+- id: faq-tracking
+  question: Comment suivre ma commande ?
+  answer: "Après vérification de votre identité avec le téléphone et le numéro de commande, l'assistant peut vous donner le statut et la note de suivi du transporteur."
+  tags: [orders]
+- id: faq-hours
+  question: Quand êtes-vous ouverts ?
+  answer: "Samedi au jeudi de 09:00 à 18:00. La boutique est fermée le vendredi."
+  tags: [shop]
+- id: faq-store-location
+  question: Où se trouve la boutique ?
+  answer: "Boutique à Alger. L'adresse exacte est envoyée par un conseiller après un échange par téléphone ou par e-mail."
+  tags: [shop]
+- id: faq-delivery-office
+  question: Livrez-vous au bureau ou à domicile ?
+  answer: "Les deux. La livraison à domicile est facturée selon la wilaya. Le retrait au bureau Yalidine est possible pour la plupart des wilayas."
+  tags: [delivery]
+- id: faq-cancel-order
+  question: Comment annuler une commande ?
+  answer: "Une annulation n'est possible qu'avant l'expédition. Un conseiller vérifie l'état de la commande et confirme la demande."
+  tags: [orders]
+- id: faq-discount
+  question: Faites-vous des promotions ?
+  answer: "Les promotions en cours sont affichées sur la page de la boutique. Aucune remise n'est accordée par l'assistant."
+  tags: [shop]
+- id: faq-products-new
+  question: Les produits sont-ils neufs ?
+  answer: "Tous les produits vendus sont neufs et proviennent de fournisseurs de la boutique. Les accessoires sont vendus avec leur emballage."
+  tags: [products]

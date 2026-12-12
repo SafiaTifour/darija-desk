@@ -1,0 +1,21 @@
+wilaya,zone,fee_dzd,eta_days
+Alger,A,400,2
+Blida,A,450,2
+Boumerdès,A,500,3
+Tipaza,A,500,3
+Oran,B,700,3
+Constantine,B,700,3
+Annaba,B,750,4
+Sétif,B,650,3
+Tizi Ouzou,B,600,3
+Béjaïa,B,650,4
+Batna,B,800,4
+Tlemcen,B,750,4
+Skikda,B,800,4
+Djelfa,C,900,5
+Biskra,C,950,5
+Tiaret,C,900,5
+Ouargla,C,1100,6
+Ghardaïa,C,1100,6
+Béchar,C,1300,7
+Tamanrasset,C,1600,7
