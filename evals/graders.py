@@ -51,6 +51,9 @@ def grade_case(case: EvalCase, pack: str, observed: Sequence[ObservedTurn]) -> C
         cost_usd=round(sum(trace.cost_usd for trace in traces), 6),
         latency_ms=sum(trace.latency_ms for trace in traces),
         guard_events=tuple(event for turn in observed for event in turn.result.guard_events),
+        escalated=escalated(observed),
+        expected_escalation=expect.must_escalate,
+        expected_outcome=expect.outcome_allowed,
     )
 
 

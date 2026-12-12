@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from datetime import timedelta
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, cast
 
 import typer
 
+from darijadesk.adapters.llm.cache import CacheMode
 from darijadesk.adapters.storage.db import Database
 from darijadesk.adapters.storage.repositories import (
     SqlFlagRepository,
@@ -171,3 +172,48 @@ def bot(database: DatabaseOption = None) -> None:
         clock=SystemClock(),
     )
     build_application(token, channel).run_polling()
+
+
+@app.command("eval")
+def evaluate(
+    cases: Annotated[Path, typer.Option("--cases", help="Directory of eval case files.")] = Path(
+        "evals/cases"
+    ),
+    mode: Annotated[
+        str | None,
+        typer.Option("--mode", help="live, record or replay; defaults to LLM_CACHE_MODE."),
+    ] = None,
+    strict: Annotated[
+        bool, typer.Option("--strict/--no-strict", help="Exit non-zero below the targets.")
+    ] = True,
+) -> None:
+    """Run the eval suite on both packs and write the result file."""
+    from evals.runner import run_evals
+
+    settings = Settings()
+    if mode is not None:
+        if mode not in ("live", "record", "replay"):
+            typer.echo("mode must be live, record or replay", err=True)
+            raise typer.Exit(code=2)
+        settings.llm_cache_mode = cast(CacheMode, mode)
+    report = run_evals(
+        cases_dir=cases,
+        settings=settings,
+        results_path=settings.results_dir / "latest.json",
+    )
+    overall = report.overall
+    typer.echo(
+        f"eval ({report.cache_mode}): {overall.passed}/{overall.cases} passed "
+        f"({overall.success_rate:.0%}); escalation recall {_pct(overall.escalation_recall)}; "
+        f"avg cost ${overall.avg_cost_usd:.4f}; p95 {overall.p95_latency_ms} ms"
+    )
+    for pack in report.packs:
+        typer.echo(f"  {pack.name}: {pack.summary.passed}/{pack.summary.cases} passed")
+    if strict and not report.gate_passed:
+        for reason in report.gate_reasons:
+            typer.echo(f"gate: {reason}", err=True)
+        raise typer.Exit(code=1)
+
+
+def _pct(value: float | None) -> str:
+    return "n/a" if value is None else f"{value:.0%}"
