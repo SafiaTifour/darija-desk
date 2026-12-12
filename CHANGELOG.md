@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
+
 ### Added
 
 - Repository bootstrap: uv project, ruff, mypy, pre-commit hooks, Makefile, CI workflow and repository hygiene files.
