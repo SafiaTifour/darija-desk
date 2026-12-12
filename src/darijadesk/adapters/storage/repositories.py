@@ -22,6 +22,7 @@ from darijadesk.domain.models import (
     OrderItem,
     OrderStatus,
     Product,
+    PurgeReport,
     Session,
     Turn,
     TurnStep,
@@ -602,4 +603,35 @@ class SqlTurnRepository:
             steps=tuple(TurnStep.model_validate(step) for step in json.loads(row["steps_json"])),
             guardrail_events=tuple(json.loads(row["guardrail_events_json"])),
             error=row["error"],
+        )
+
+
+class SqlMaintenanceRepository:
+    """Retention cleanup of personal data older than a cutoff."""
+
+    def __init__(self, database: Database) -> None:
+        self._db = database
+
+    def purge_before(self, cutoff: datetime) -> PurgeReport:
+        stamp = cutoff.isoformat()
+        with self._db.transaction() as connection:
+            messages = connection.execute(
+                "DELETE FROM messages WHERE created_at < ?", (stamp,)
+            ).rowcount
+            turns = connection.execute("DELETE FROM turns WHERE ts < ?", (stamp,)).rowcount
+            handoffs = connection.execute(
+                "DELETE FROM handoffs WHERE created_at < ?", (stamp,)
+            ).rowcount
+            sessions = connection.execute(
+                "DELETE FROM sessions WHERE last_seen < ?", (stamp,)
+            ).rowcount
+            updates = connection.execute(
+                "DELETE FROM processed_updates WHERE created_at < ?", (stamp,)
+            ).rowcount
+        return PurgeReport(
+            messages=max(0, messages),
+            turns=max(0, turns),
+            handoffs=max(0, handoffs),
+            sessions=max(0, sessions),
+            processed_updates=max(0, updates),
         )
