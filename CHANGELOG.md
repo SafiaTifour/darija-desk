@@ -9,3 +9,4 @@ All notable changes to this project are documented here. The format follows
 ### Added
 
 - Repository bootstrap: uv project, ruff, mypy, pre-commit hooks, Makefile, CI workflow and repository hygiene files.
+- Domain models, SQLite storage with FTS5 search, deterministic synthetic seed and the default sample shop pack.
