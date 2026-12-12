@@ -1,11 +1,15 @@
 # Reference list prices in USD per million tokens, used only to compute a
 # comparable shadow cost: the provider tier used here is free.
-# Source: Groq public price list (gpt-oss-120b at 0.15 in / 0.75 out).
+# Source: Groq model docs on 2026-12-12 (gpt-oss-20b at 0.17 in / 0.36 out,
+# gpt-oss-120b at 0.15 in / 0.75 out).
 version: 1
 default:
   input_usd_per_million: 0.20
   output_usd_per_million: 0.80
 models:
+  openai/gpt-oss-20b:
+    input_usd_per_million: 0.17
+    output_usd_per_million: 0.36
   openai/gpt-oss-120b:
     input_usd_per_million: 0.15
     output_usd_per_million: 0.75

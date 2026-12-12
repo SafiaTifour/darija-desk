@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "openai/gpt-oss-120b"
+    llm_model: str = "openai/gpt-oss-20b"
     llm_fallback_model: str | None = None
     llm_api_key: SecretStr = SecretStr("")
     llm_cache_mode: Literal["live", "record", "replay"] = "live"

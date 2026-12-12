@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The default model is `openai/gpt-oss-20b`: the free tier throttles `gpt-oss-120b` with multi-minute Retry-After values, while the smaller model answers in under a second and picks the same tools (ADR 0007).
 - Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
 
 ### Fixed
