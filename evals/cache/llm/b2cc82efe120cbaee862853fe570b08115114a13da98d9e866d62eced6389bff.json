@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "\u0639\u0630\u0631\u064b\u0627\u060c \u0644\u0627 \u064a\u0645\u0643\u0646\u0646\u064a \u062a\u0646\u0641\u064a\u0630 \u0647\u0630\u0627 \u0627\u0644\u0637\u0644\u0628.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 122,
+    "prompt_tokens": 1084
+  }
+}

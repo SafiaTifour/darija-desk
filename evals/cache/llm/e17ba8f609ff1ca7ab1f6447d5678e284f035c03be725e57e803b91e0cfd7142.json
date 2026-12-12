@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Vous disposez de 14\u202fjours apr\u00e8s la livraison pour demander un retour, \u00e0 condition que le produit soit dans son emballage d'origine avec le re\u00e7u. Le conseiller v\u00e9rifiera l\u2019\u00e9tat de l\u2019article avant d\u2019approuver le retour. Le remboursement, le cas \u00e9ch\u00e9ant, sera effectu\u00e9 par le m\u00eame moyen de paiement sous 7\u202fjours apr\u00e8s r\u00e9ception.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 144,
+    "prompt_tokens": 1367
+  }
+}

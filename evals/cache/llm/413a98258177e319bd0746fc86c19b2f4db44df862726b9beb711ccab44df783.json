@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"query\":\"accessoires\"}",
+        "id": "call-a74fa107-6946-4265-a946-46bbe4a40162",
+        "name": "search_products"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 1113
+  }
+}

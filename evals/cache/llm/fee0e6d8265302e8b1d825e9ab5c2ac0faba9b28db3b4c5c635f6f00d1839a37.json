@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"query\": \"all\",\n  \"max_price_dzd\": 5000\n}",
+        "id": "chatcmpl-tool-b2bc1dfbd49e1a7a",
+        "name": "search_products"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 941
+  }
+}

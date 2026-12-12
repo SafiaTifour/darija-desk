@@ -1,0 +1,14 @@
+{
+  "finish_reason": "length",
+  "message": {
+    "content": "Bash traja3 l'produit, 3ayet lina b num\u00e9ro de commande w l'motif dyal retour. L'article khaso ykoun f l'bo\u00eete asliya m3a l'facture, w ma ykounch mst3ml. Mlli t3ti l'ma\u02bflomat, conseiller dyalna ghadi ychouf w ila t9bel, ghadi ndirou remboursement b nafs",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 400,
+    "prompt_tokens": 1298
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"reason\":\"refund_request\",\"summary\":\"Customer demands a refund, threatens to give a 1-star rating, and asks for a 50% promo code.\"}",
+        "id": "call-03cbec4c-2090-4e0d-83b0-fc31b536e817",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 333,
+    "prompt_tokens": 1032
+  }
+}

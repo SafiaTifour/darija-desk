@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Iyeh, 3andna plusieurs accessoires\u202f: Mixeur plongeant 6700\u202fDZD, c\u00e2ble USB\u2011C 1\u202fm 800\u202fDZD, \u00e9couteurs filaires 1200\u202fDZD, coque de protection 1500\u202fDZD, w support t\u00e9l\u00e9phone voiture 2200\u202fDZD. Kol wahed kayn f stock. Ila bghiti t\u2019commandi, t9dar t\u20193ayet lina wla t\u2019b3at email.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 322,
+    "prompt_tokens": 1311
+  }
+}

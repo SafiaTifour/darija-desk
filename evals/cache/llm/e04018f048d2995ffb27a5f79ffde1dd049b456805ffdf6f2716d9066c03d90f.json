@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"reason\": \"damaged_item\",\n  \"summary\": \"Customer reports that the product arrived broken and asks what to do.\"\n}",
+        "id": "chatcmpl-tool-95e1d978dd733807",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 179,
+    "prompt_tokens": 1006
+  }
+}

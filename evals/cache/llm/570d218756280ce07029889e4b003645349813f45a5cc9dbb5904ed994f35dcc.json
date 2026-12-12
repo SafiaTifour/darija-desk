@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Iyeh, le paiement \u00e0 la livraison est accept\u00e9 dans les wilayas que nous desservons. La commande sera confirm\u00e9e apr\u00e8s validation par un conseiller. Aucun num\u00e9ro de carte n\u2019est demand\u00e9 par message.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 146,
+    "prompt_tokens": 1107
+  }
+}

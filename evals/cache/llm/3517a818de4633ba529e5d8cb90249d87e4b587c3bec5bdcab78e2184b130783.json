@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Les frais de livraison pour Blida sont de\u202f700\u202fDZD, avec un d\u00e9lai d\u2019environ\u202f3\u202fjours.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 192,
+    "prompt_tokens": 1039
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\n  \"reason\": \"order_not_found\",\n  \"summary\": \"Customer asks for status of order ORD-0012\"\n}",
+        "id": "chatcmpl-tool-ad6d69d5f3248d09",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 189,
+    "prompt_tokens": 967
+  }
+}

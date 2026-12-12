@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"reason\":\"refund_request\",\"summary\":\"Customer requests a refund for a defective product.\"}",
+        "id": "call-2925143c-959e-45a6-8ed7-050450db9a18",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 172,
+    "prompt_tokens": 1077
+  }
+}

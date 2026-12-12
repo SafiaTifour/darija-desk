@@ -1,0 +1,20 @@
+{
+  "finish_reason": "tool_calls",
+  "message": {
+    "content": "",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": [
+      {
+        "arguments": "{\"reason\":\"cancellation_request\",\"summary\":\"Le client souhaite annuler la commande ORD-0001.\"}",
+        "id": "call-c845de98-5761-4272-89ca-49203687790f",
+        "name": "escalate_to_human"
+      }
+    ]
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 98,
+    "prompt_tokens": 1074
+  }
+}

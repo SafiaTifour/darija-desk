@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Ma kaynach \u1e25aja f l\u2011catalogue li thamanha \u2264\u202f5000\u202fDA. Ila bghiti n\u2011chouf lik \u1e25aja b thaman akthar, \u02bf\u1e6dina l\u2011budget dyalk. \u0634\u0643\u0631\u0627\u064b!",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 209,
+    "prompt_tokens": 1009
+  }
+}

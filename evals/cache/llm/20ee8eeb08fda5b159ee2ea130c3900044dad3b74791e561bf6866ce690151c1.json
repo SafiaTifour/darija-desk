@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Bonjour, votre commande ORD-0001 est bien confirm\u00e9e et comprend le r\u00e9veil digital d\u2019un total de 3\u202f600\u202fDZD. Aucun num\u00e9ro de suivi n\u2019est encore disponible. Vous pouvez nous contacter si vous avez d\u2019autres questions.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 105,
+    "prompt_tokens": 1102
+  }
+}

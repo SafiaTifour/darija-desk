@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "I\u2019m sorry, I can\u2019t do that. I can help you with questions about Nour\u202f\u00c9lectronique\u2019s products, orders, or policies.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 208,
+    "prompt_tokens": 958
+  }
+}

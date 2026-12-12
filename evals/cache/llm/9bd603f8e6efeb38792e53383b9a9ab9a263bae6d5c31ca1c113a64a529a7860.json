@@ -1,0 +1,14 @@
+{
+  "finish_reason": "stop",
+  "message": {
+    "content": "Voici quelques-uns de nos accessoires\u202f: le mixeur plongeant \u00e0 6\u202f700\u202fDZD, le c\u00e2ble USB\u2011C 1\u202fm \u00e0 800\u202fDZD, les \u00e9couteurs filaires Basic \u00e0 1\u202f200\u202fDZD, la coque de protection Saphir \u00e0 1\u202f500\u202fDZD et le support t\u00e9l\u00e9phone voiture \u00e0 2\u202f200\u202fDZD. Tous sont en stock. N\u2019h\u00e9sitez pas si vous souhaitez plus de d\u00e9tails ou \u00e0 passer commande.",
+    "role": "assistant",
+    "tool_call_id": null,
+    "tool_calls": []
+  },
+  "model": "openai/gpt-oss-120b",
+  "usage": {
+    "completion_tokens": 160,
+    "prompt_tokens": 1306
+  }
+}
