@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 
 from darijadesk.adapters.storage.db import Database
 from darijadesk.adapters.storage.seed import seed_database
+from support import FIXED_NOW, PACK_DIR, MutableClock
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
-PACK_DIR = REPO_ROOT / "shops" / "sample-electronics"
-FIXED_NOW = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
+
+@pytest.fixture
+def clock() -> MutableClock:
+    return MutableClock(FIXED_NOW)
 
 
 @pytest.fixture

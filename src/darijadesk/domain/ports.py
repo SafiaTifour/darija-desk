@@ -110,7 +110,7 @@ class SessionRepository(Protocol):
         """Remove verification and failed attempts."""
 
     def register_failed_verification(
-        self, session_hash: str, now: datetime, locked_until: datetime
+        self, session_hash: str, now: datetime, locked_until: datetime | None
     ) -> int:
         """Count a failed verification and return the new failure count."""
 

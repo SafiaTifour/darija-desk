@@ -353,7 +353,7 @@ class SqlSessionRepository:
             )
 
     def register_failed_verification(
-        self, session_hash: str, now: datetime, locked_until: datetime
+        self, session_hash: str, now: datetime, locked_until: datetime | None
     ) -> int:
         with self._db.transaction() as connection:
             connection.execute(
@@ -363,7 +363,11 @@ class SqlSessionRepository:
                     locked_until = ?, last_seen = ?
                 WHERE session_hash = ?
                 """,
-                (locked_until.isoformat(), now.isoformat(), session_hash),
+                (
+                    locked_until.isoformat() if locked_until else None,
+                    now.isoformat(),
+                    session_hash,
+                ),
             )
             row = connection.execute(
                 "SELECT failed_verifications FROM sessions WHERE session_hash = ?",
