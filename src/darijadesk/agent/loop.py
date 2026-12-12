@@ -20,7 +20,11 @@ from darijadesk.domain.ports import (
     MessageRepository,
     SessionRepository,
     ShopRepository,
+    TurnRepository,
 )
+from darijadesk.observability.cost import CostCalculator
+from darijadesk.observability.logging import log_turn
+from darijadesk.observability.tracing import LLM_STEP, TOOL_STEP, TraceBuilder
 from darijadesk.security.budget import BudgetGuard
 from darijadesk.security.input_guard import inspect_input
 from darijadesk.security.output_guard import inspect_output
@@ -78,6 +82,9 @@ class AgentLoop:
         rate_limiter: RateLimiter | None = None,
         budget: BudgetGuard | None = None,
         prompt: Prompt | None = None,
+        turns: TurnRepository | None = None,
+        cost: CostCalculator | None = None,
+        model: str = "unknown",
         canary_factory: Callable[[], str] = new_canary,
         max_rounds: int = 4,
         max_tool_calls_per_round: int = 3,
@@ -96,6 +103,9 @@ class AgentLoop:
         self._rate = rate_limiter or RateLimiter(clock)
         self._budget = budget or BudgetGuard(clock)
         self._prompt = prompt or load_prompt()
+        self._turns = turns
+        self._cost = cost
+        self._model = model
         self._canary_factory = canary_factory
         self._max_rounds = max_rounds
         self._max_tool_calls = max_tool_calls_per_round
@@ -110,7 +120,26 @@ class AgentLoop:
 
     async def run(self, session: Session, user_text: str) -> TurnResult:
         """Answer one message; never raise for an expected failure."""
+        trace = TraceBuilder(
+            session_hash=session.session_hash,
+            ts=self._clock.now(),
+            prompt_version=self._prompt.version,
+            prompt_sha256=self._prompt.sha256,
+            shop_pack_hash=self._pack_hash(),
+            model=self._model,
+        )
+        result = await self._handle(session, user_text, trace)
+        self._record(result, trace)
+        return result
+
+    async def _handle(
+        self,
+        session: Session,
+        user_text: str,
+        trace: TraceBuilder,
+    ) -> TurnResult:
         verdict = inspect_input(user_text)
+        trace.flag(verdict.events)
         blocked = self._preflight(session, user_text, verdict.rejected, verdict.events)
         if blocked is not None:
             return blocked
@@ -129,7 +158,7 @@ class AgentLoop:
         conversation.append(ChatMessage(role=ChatRole.USER, content=verdict.text))
         sources = [shop.name, shop.hours, shop.contact, shop.tone]
         try:
-            return await self._rounds(session, conversation, canary, sources)
+            return await self._rounds(session, conversation, canary, sources, trace)
         except DarijaDeskError:
             return self._escalate(
                 session,
@@ -180,6 +209,7 @@ class AgentLoop:
         conversation: list[ChatMessage],
         canary: str,
         sources: list[str],
+        trace: TraceBuilder,
     ) -> TurnResult:
         tools = self._registry.schemas(session)
         progress = _Progress(tokens_used=session.tokens_used)
@@ -187,7 +217,7 @@ class AgentLoop:
             blocked = self._budget_block(session, conversation, progress)
             if blocked is not None:
                 return blocked
-            response = await self._complete(session, conversation, tools, progress)
+            response = await self._complete(session, conversation, tools, progress, trace)
             calls = response.message.tool_calls[: self._max_tool_calls]
             if not calls:
                 return self._answer(
@@ -200,7 +230,7 @@ class AgentLoop:
                     tool_calls=calls,
                 )
             )
-            if await self._run_tools(session, calls, conversation, sources, progress):
+            if await self._run_tools(session, calls, conversation, sources, progress, trace):
                 if progress.repair_used:
                     return self._repair_exhausted(session)
                 progress.repair_used = True
@@ -248,10 +278,14 @@ class AgentLoop:
         conversation: list[ChatMessage],
         tools: list[dict[str, Any]],
         progress: _Progress,
+        trace: TraceBuilder,
     ) -> LLMResponse:
-        response = await self._llm.complete(
-            conversation, tools, temperature=self._temperature, max_tokens=self._max_tokens
-        )
+        with trace.step(LLM_STEP, self._model) as span:
+            response = await self._llm.complete(
+                conversation, tools, temperature=self._temperature, max_tokens=self._max_tokens
+            )
+            span.tokens_in = response.usage.prompt_tokens
+            span.tokens_out = response.usage.completion_tokens
         progress.tokens_in += response.usage.prompt_tokens
         progress.tokens_out += response.usage.completion_tokens
         progress.tokens_used += response.usage.total
@@ -265,10 +299,13 @@ class AgentLoop:
         conversation: list[ChatMessage],
         sources: list[str],
         progress: _Progress,
+        trace: TraceBuilder,
     ) -> bool:
         repairable = False
         for call in calls:
-            result = await self._registry.execute(session, call.name, call.arguments)
+            with trace.step(TOOL_STEP, call.name, call.arguments) as span:
+                result = await self._registry.execute(session, call.name, call.arguments)
+                span.status = "ok" if result.ok else result.failure_kind
             progress.called.append(call.name)
             sources.append(json.dumps(result.data, ensure_ascii=False, default=str))
             progress.escalated = progress.escalated or (
@@ -308,6 +345,30 @@ class AgentLoop:
             contact=clean_text(self._shop.get_meta("shop_contact") or "", 200),
             tone=clean_text(self._shop.get_meta("shop_tone") or "", 300),
         )
+
+    def _record(self, result: TurnResult, trace: TraceBuilder) -> None:
+        cost = 0.0
+        if self._cost is not None:
+            cost = self._cost.cost_usd(self._model, result.tokens_in, result.tokens_out)
+        self._budget.spend(cost)
+        if self._turns is None:
+            return
+        turn = trace.build(
+            outcome=result.outcome.value,
+            tokens_in=result.tokens_in,
+            tokens_out=result.tokens_out,
+            cost_usd=cost,
+            guard_events=result.guard_events,
+            error=_error_code(result.guard_events),
+        )
+        try:
+            self._turns.save(turn)
+        except DarijaDeskError:
+            return
+        log_turn(turn)
+
+    def _pack_hash(self) -> str:
+        return self._shop.get_meta("pack_hash") or "unknown"
 
     def _add_tokens(self, session_hash: str, tokens: int) -> None:
         try:
@@ -358,6 +419,13 @@ def _outcome(escalated: bool, allowed: bool) -> Outcome:
     if not allowed:
         return Outcome.BLOCKED
     return Outcome.ESCALATED if escalated else Outcome.RESOLVED
+
+
+def _error_code(events: tuple[str, ...]) -> str | None:
+    for event in events:
+        if event in {"tool_repair_failed", "internal_error"}:
+            return event
+    return None
 
 
 @dataclass

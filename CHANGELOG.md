@@ -19,3 +19,4 @@ All notable changes to this project are documented here. The format follows
 - Prompt v1 with a per-turn canary and a bounded shop-data block, and a bounded agent loop (four tool rounds, three calls per round, eight messages of history) with one tool-argument repair, safe fallbacks, automatic handoffs and the kill switch.
 - Shadow cost accounting from `config/pricing.yaml`, so turns can be costed even when the provider tier is free.
 - One trace row per turn in the `turns` table, with prompt and pack hashes, redacted step arguments, tokens, cost, latency and guardrail events.
+- The agent loop writes the trace, adds shadow cost to the daily budget and emits one structured JSON log line carrying the trace id.
