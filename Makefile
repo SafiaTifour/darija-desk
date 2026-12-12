@@ -1,4 +1,4 @@
-.PHONY: install check lint type test fmt seed run bot eval redteam report docker
+.PHONY: install check lint type test fmt seed run bot dashboard eval redteam report docker
 
 install:
 	uv sync --locked
@@ -27,6 +27,9 @@ run:
 
 bot:
 	uv run darijadesk bot
+
+dashboard:
+	uv run streamlit run dashboard/app.py
 
 eval:
 	uv run darijadesk eval
