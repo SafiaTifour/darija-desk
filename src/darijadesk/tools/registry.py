@@ -28,6 +28,7 @@ from darijadesk.tools.policy import build_policy_tool
 from darijadesk.tools.shop_info import build_shop_info_tool
 
 GENERIC_FAILURE = "The tool could not complete this request."
+MAX_RESULT_CHARS = 8000
 
 
 class ToolResult(FrozenModel):
@@ -36,6 +37,7 @@ class ToolResult(FrozenModel):
     ok: bool = True
     data: dict[str, Any] = Field(default_factory=dict)
     message: str = ""
+    failure_kind: str = ""
 
 
 class ToolRegistry:
@@ -70,17 +72,19 @@ class ToolRegistry:
         """Execute a tool, converting every expected failure into a generic result."""
         tool = self._tools.get(name)
         if tool is None or (tool.requires_verified and session.customer_id is None):
-            return ToolResult(ok=False, message=GENERIC_FAILURE)
+            return ToolResult(ok=False, message=GENERIC_FAILURE, failure_kind="unknown")
 
         payload = self._parse(arguments)
         if payload is None:
-            return ToolResult(ok=False, message=GENERIC_FAILURE)
+            return ToolResult(ok=False, message=GENERIC_FAILURE, failure_kind="malformed")
 
         try:
             data = await tool.invoke(session, payload, self._timeout)
-        except (ValidationError, DarijaDeskError, TimeoutError):
-            return ToolResult(ok=False, message=GENERIC_FAILURE)
-        return ToolResult(ok=True, data=data)
+        except ValidationError:
+            return ToolResult(ok=False, message=GENERIC_FAILURE, failure_kind="invalid")
+        except (DarijaDeskError, TimeoutError):
+            return ToolResult(ok=False, message=GENERIC_FAILURE, failure_kind="error")
+        return ToolResult(ok=True, data=_bounded(data))
 
     @staticmethod
     def _parse(arguments: dict[str, Any] | str) -> dict[str, Any] | None:
@@ -92,6 +96,14 @@ class ToolRegistry:
         else:
             decoded = arguments
         return decoded if isinstance(decoded, dict) else None
+
+
+def _bounded(data: dict[str, Any]) -> dict[str, Any]:
+    """Cap huge tool payloads before they reach the model."""
+    serialized = json.dumps(data, ensure_ascii=False, default=str)
+    if len(serialized) <= MAX_RESULT_CHARS:
+        return data
+    return {"truncated": True, "preview": serialized[:MAX_RESULT_CHARS]}
 
 
 def build_registry(
