@@ -585,6 +585,13 @@ class SqlTurnRepository:
             ).fetchall()
         return [self._turn(row) for row in rows]
 
+    def get(self, trace_id: str) -> Turn | None:
+        with self._db.connect() as connection:
+            row = connection.execute(
+                "SELECT * FROM turns WHERE trace_id = ?", (trace_id,)
+            ).fetchone()
+        return self._turn(row) if row is not None else None
+
     @staticmethod
     def _turn(row: sqlite3.Row) -> Turn:
         return Turn(

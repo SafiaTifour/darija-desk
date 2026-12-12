@@ -26,10 +26,11 @@ class ChatRequest(BaseModel):
 
 
 class ChatResponse(BaseModel):
-    """The reply plus the turn outcome."""
+    """The reply plus the turn outcome and its trace id."""
 
     reply: str
     outcome: str
+    trace_id: str = ""
 
 
 class KillResponse(BaseModel):
@@ -69,7 +70,9 @@ def create_app(
             result = await chat.handle(body.user_id, body.text)
         except DarijaDeskError as exc:
             raise HTTPException(status_code=503, detail="service unavailable") from exc
-        return ChatResponse(reply=result.reply, outcome=result.outcome.value)
+        return ChatResponse(
+            reply=result.reply, outcome=result.outcome.value, trace_id=result.trace_id
+        )
 
     @app.post("/admin/kill", response_model=KillResponse, dependencies=[Depends(admin_key)])
     def kill() -> KillResponse:

@@ -57,6 +57,7 @@ class TurnResult(FrozenModel):
 
     reply: str
     outcome: Outcome
+    trace_id: str = ""
     llm_calls: int = 0
     tool_rounds: int = 0
     guard_events: tuple[str, ...] = ()
@@ -130,7 +131,7 @@ class AgentLoop:
         )
         result = await self._handle(session, user_text, trace)
         self._record(result, trace)
-        return result
+        return result.model_copy(update={"trace_id": trace.trace_id})
 
     async def _handle(
         self,

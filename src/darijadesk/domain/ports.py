@@ -186,6 +186,9 @@ class TurnRepository(Protocol):
     def recent(self, limit: int = 50) -> Sequence[Turn]:
         """Return the most recent turns, newest first."""
 
+    def get(self, trace_id: str) -> Turn | None:
+        """Return one turn by trace id."""
+
 
 class MaintenanceRepository(Protocol):
     """Retention cleanup of personal data."""
