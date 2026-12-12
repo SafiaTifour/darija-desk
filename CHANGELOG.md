@@ -21,3 +21,4 @@ All notable changes to this project are documented here. The format follows
 - One trace row per turn in the `turns` table, with prompt and pack hashes, redacted step arguments, tokens, cost, latency and guardrail events.
 - The agent loop writes the trace, adds shadow cost to the daily budget and emits one structured JSON log line carrying the trace id.
 - Operator CLI commands `kill` and `resume` for the switch, and `purge --days N` for retention cleanup of messages, traces, handoffs and sessions.
+- A chat service that loads the session, counts the daily message, serializes turns per user and stores the redacted exchange.
