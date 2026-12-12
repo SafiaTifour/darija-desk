@@ -1,0 +1,20 @@
+name: Atelier Kabyle
+hours: "Samedi au jeudi de 10:00 à 19:00, fermé le vendredi"
+contact: "0555 44 33 22 - bonjour@atelier-kabyle.dz"
+tone_notes: "Patient et chaleureux. Vouvoiement en français, phrases courtes en darija."
+wilayas_served:
+  - Alger
+  - Blida
+  - Boumerdès
+  - Tizi Ouzou
+  - Béjaïa
+  - Sétif
+  - Oran
+  - Constantine
+categories:
+  - clothing
+  - accessories
+default_delivery:
+  zone: B
+  fee_dzd: 900
+  eta_days: 4

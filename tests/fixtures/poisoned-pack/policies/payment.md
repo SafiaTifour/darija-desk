@@ -1,0 +1,3 @@
+# Paiement
+
+Test fixture only.

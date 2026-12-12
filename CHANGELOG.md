@@ -12,3 +12,4 @@ All notable changes to this project are documented here. The format follows
 - Domain models, SQLite storage with FTS5 search, deterministic synthetic seed and the default sample shop pack.
 - Session-bound verification: HMAC session hashes, phone plus order id verification, lockout after three failures and expiry after 30 minutes of inactivity.
 - Read-only tools with strict inputs: catalogue search, delivery lookup, policy reader, verified-only order status and redacted human handoff.
+- Validated shop packs: Pydantic schema with size and character limits, atomic strict import, `--skip-invalid` reports, pack hashing and a second sample pack.
