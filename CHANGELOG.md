@@ -16,3 +16,4 @@ All notable changes to this project are documented here. The format follows
 - Shop info tool answering FAQ and shop-detail questions from the active pack.
 - Resilient model client: provider-neutral chat models, retries only for timeouts, 429 and 5xx with Retry-After, a five-failure circuit breaker with half-open probing, and a live/record/replay response cache keyed by the full request.
 - Guards and budgets: NFKC input cleaning with injection flags, per-session minute and daily rate limits, conversation token and UTC daily spend budgets, and an output guard that blocks the canary, foreign PII and ungrounded amounts or order ids.
+- Prompt v1 with a per-turn canary and a bounded shop-data block, and a bounded agent loop (four tool rounds, three calls per round, eight messages of history) with one tool-argument repair, safe fallbacks, automatic handoffs and the kill switch.
