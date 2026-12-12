@@ -1,0 +1,74 @@
+name: docker
+
+on:
+  pull_request:
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "src/**"
+      - "dashboard/**"
+      - "config/**"
+      - "shops/**"
+  push:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "pyproject.toml"
+      - "uv.lock"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the image
+        run: docker build --tag darijadesk:ci .
+      - name: Run the API in replay mode
+        run: |
+          docker run --detach --name darijadesk \
+            --env LLM_API_KEY=dummy \
+            --env LLM_CACHE_MODE=replay \
+            --env SESSION_HASH_SECRET=ci-session-secret \
+            --publish 127.0.0.1:8000:8000 \
+            darijadesk:ci
+      - name: Wait for the healthcheck
+        run: |
+          for attempt in $(seq 1 30); do
+            status=$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{end}}' darijadesk)
+            if [ "$status" = "healthy" ]; then exit 0; fi
+            if [ "$status" = "unhealthy" ]; then docker logs darijadesk; exit 1; fi
+            sleep 2
+          done
+          docker logs darijadesk
+          echo "container did not become healthy" >&2
+          exit 1
+      - name: Check the API and the user
+        run: |
+          curl -fsS http://127.0.0.1:8000/healthz
+          test "$(docker exec darijadesk id -u)" != "0"
+      - name: Validate the compose file
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: Show logs on failure
+        if: failure()
+        run: docker logs darijadesk
+      - name: Clean up
+        if: always()
+        run: docker rm --force darijadesk
