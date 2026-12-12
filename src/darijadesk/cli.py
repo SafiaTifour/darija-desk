@@ -140,3 +140,34 @@ def serve(
         admin_api_key=settings.admin_api_key.get_secret_value(),
     )
     uvicorn.run(api, host=host or settings.http_host, port=port or settings.http_port)
+
+
+@app.command("bot")
+def bot(database: DatabaseOption = None) -> None:
+    """Run the Telegram bot with long polling."""
+    from darijadesk.adapters.channels.telegram_bot import TelegramChannel, build_application
+    from darijadesk.clock import SystemClock
+    from darijadesk.composition import build_runtime
+    from darijadesk.observability.logging import configure_logging
+
+    settings = Settings()
+    token = settings.telegram_bot_token.get_secret_value()
+    if not token:
+        typer.echo("TELEGRAM_BOT_TOKEN is not set", err=True)
+        raise typer.Exit(code=1)
+    if not settings.llm_api_key.get_secret_value():
+        typer.echo("LLM_API_KEY is not set", err=True)
+        raise typer.Exit(code=1)
+    if settings.is_dev_secret:
+        typer.echo("warning: SESSION_HASH_SECRET is the development default", err=True)
+    if database is not None:
+        settings.database_path = database
+    configure_logging()
+    runtime = build_runtime(settings)
+    channel = TelegramChannel(
+        chat=runtime.chat,
+        sessions=runtime.sessions,
+        updates=runtime.updates,
+        clock=SystemClock(),
+    )
+    build_application(token, channel).run_polling()
