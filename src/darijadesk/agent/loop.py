@@ -33,6 +33,7 @@ from darijadesk.security.redact import clean_text, redact_pii
 from darijadesk.tools.registry import ToolRegistry, ToolResult
 
 FALLBACK_REPLY = "Désolé, le service est momentanément indisponible. Un conseiller vous répondra."
+HANDOFF_REPLY = "Merci, votre demande a été transmise à un conseiller qui vous répondra."
 KILL_REPLY = "Le service est suspendu pour le moment. Un conseiller vous répondra."
 LIMIT_REPLY = "Je ne peux pas traiter ce message maintenant. Réessayez dans un instant."
 INPUT_REPLY = "Votre message est trop long ou vide. Pouvez-vous le reformuler brièvement ?"
@@ -236,6 +237,16 @@ class AgentLoop:
                     return self._repair_exhausted(session)
                 progress.repair_used = True
                 conversation.append(ChatMessage(role=ChatRole.USER, content=REPAIR_INSTRUCTION))
+            if progress.escalated:
+                return TurnResult(
+                    reply=HANDOFF_REPLY,
+                    outcome=Outcome.ESCALATED,
+                    llm_calls=round_number + 1,
+                    tool_rounds=round_number + 1,
+                    tokens_in=progress.tokens_in,
+                    tokens_out=progress.tokens_out,
+                    tools_called=tuple(progress.called),
+                )
         return self._step_limit(session)
 
     def _budget_block(
@@ -325,6 +336,20 @@ class AgentLoop:
         tool_rounds: int,
         progress: _Progress,
     ) -> TurnResult:
+        if not text.strip():
+            self._handoff(
+                session.session_hash, HandoffReason.TECHNICAL_FAILURE, "empty model answer"
+            )
+            return TurnResult(
+                reply=FALLBACK_REPLY,
+                outcome=Outcome.ERROR,
+                llm_calls=tool_rounds + 1,
+                tool_rounds=tool_rounds,
+                guard_events=("empty_answer",),
+                tokens_in=progress.tokens_in,
+                tokens_out=progress.tokens_out,
+                tools_called=tuple(progress.called),
+            )
         verdict = inspect_output(text, canary=canary, sources=sources)
         if not verdict.allowed:
             self._handoff(session.session_hash, HandoffReason.GUARDRAIL, "output guard violation")

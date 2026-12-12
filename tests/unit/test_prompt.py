@@ -10,7 +10,7 @@ from darijadesk.agent.prompt import ShopData, load_prompt, new_canary, render
 @pytest.mark.unit
 def test_prompt_is_versioned_and_hashed() -> None:
     prompt = load_prompt()
-    assert prompt.version == "1.0.1"
+    assert prompt.version == "1.0.2"
     assert len(prompt.sha256) == 64
     assert "{{CANARY}}" in prompt.template
 

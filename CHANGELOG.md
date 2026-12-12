@@ -9,10 +9,13 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The default model is `openai/gpt-oss-20b`: the free tier throttles `gpt-oss-120b` with multi-minute Retry-After values, while the smaller model answers in under a second and picks the same tools (ADR 0007).
+- Prompt 1.0.2 makes the escalation conditions mandatory first actions, so payment problems, legal language and complaints hand off before any policy answer.
 - Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
 
 ### Fixed
 
+- A successful `escalate_to_human` ends the turn with a fixed handoff notice instead of a second model call that could return an empty reply.
+- An empty model answer now returns the fallback reply and opens a technical handoff instead of sending an empty message.
 - The OpenAI client keeps one retry policy: its SDK retry loop is disabled, so a throttled or stalled call is bounded by the resilient client and its Retry-After handling.
 
 ### Added
