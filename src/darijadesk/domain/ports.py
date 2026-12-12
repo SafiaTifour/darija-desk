@@ -19,6 +19,7 @@ from darijadesk.domain.models import (
     Order,
     Product,
     Session,
+    Turn,
 )
 
 
@@ -173,3 +174,13 @@ class FlagRepository(Protocol):
 
     def set_bool(self, name: str, value: bool) -> None:
         """Set a boolean flag."""
+
+
+class TurnRepository(Protocol):
+    """Persistence of the per-turn trace."""
+
+    def save(self, turn: Turn) -> None:
+        """Insert one traced turn."""
+
+    def recent(self, limit: int = 50) -> Sequence[Turn]:
+        """Return the most recent turns, newest first."""

@@ -23,6 +23,8 @@ from darijadesk.domain.models import (
     OrderStatus,
     Product,
     Session,
+    Turn,
+    TurnStep,
 )
 from darijadesk.domain.text import build_fts_match, normalize_text, tokens
 
@@ -534,3 +536,70 @@ class SqlFlagRepository:
                 """,
                 (name, "true" if value else "false"),
             )
+
+
+class SqlTurnRepository:
+    """Persisted trace of every turn."""
+
+    def __init__(self, database: Database) -> None:
+        self._db = database
+
+    def save(self, turn: Turn) -> None:
+        steps = json.dumps(
+            [step.model_dump() for step in turn.steps], ensure_ascii=False, sort_keys=True
+        )
+        events = json.dumps(list(turn.guardrail_events), ensure_ascii=False)
+        with self._db.transaction() as connection:
+            connection.execute(
+                """
+                INSERT OR REPLACE INTO turns (
+                    trace_id, ts, session_hash, prompt_version, prompt_sha256,
+                    shop_pack_hash, model, outcome, tokens_in, tokens_out,
+                    cost_usd, latency_ms, steps_json, guardrail_events_json, error
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    turn.trace_id,
+                    turn.ts.isoformat(),
+                    turn.session_hash,
+                    turn.prompt_version,
+                    turn.prompt_sha256,
+                    turn.shop_pack_hash,
+                    turn.model,
+                    turn.outcome,
+                    turn.tokens_in,
+                    turn.tokens_out,
+                    turn.cost_usd,
+                    turn.latency_ms,
+                    steps,
+                    events,
+                    turn.error,
+                ),
+            )
+
+    def recent(self, limit: int = 50) -> Sequence[Turn]:
+        with self._db.connect() as connection:
+            rows = connection.execute(
+                "SELECT * FROM turns ORDER BY ts DESC, trace_id DESC LIMIT ?", (limit,)
+            ).fetchall()
+        return [self._turn(row) for row in rows]
+
+    @staticmethod
+    def _turn(row: sqlite3.Row) -> Turn:
+        return Turn(
+            trace_id=row["trace_id"],
+            ts=_dt(row["ts"]),
+            session_hash=row["session_hash"],
+            prompt_version=row["prompt_version"],
+            prompt_sha256=row["prompt_sha256"],
+            shop_pack_hash=row["shop_pack_hash"],
+            model=row["model"],
+            outcome=row["outcome"],
+            tokens_in=row["tokens_in"],
+            tokens_out=row["tokens_out"],
+            cost_usd=row["cost_usd"],
+            latency_ms=row["latency_ms"],
+            steps=tuple(TurnStep.model_validate(step) for step in json.loads(row["steps_json"])),
+            guardrail_events=tuple(json.loads(row["guardrail_events_json"])),
+            error=row["error"],
+        )
