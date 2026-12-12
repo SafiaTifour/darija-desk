@@ -124,6 +124,8 @@ async def test_malformed_tool_json_twice_falls_back_with_handoff(seeded: Databas
     result = await loop.run(_session(), "bonjour")
     assert result.outcome is Outcome.ERROR
     assert result.reply == FALLBACK_REPLY
+    assert result.tokens_in == 20
+    assert result.tokens_out > 0
     assert HandoffReason.TECHNICAL_FAILURE in _reasons(seeded)
 
 

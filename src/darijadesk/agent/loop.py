@@ -220,6 +220,7 @@ class AgentLoop:
             if blocked is not None:
                 return blocked
             response = await self._complete(session, conversation, tools, progress, trace)
+            progress.rounds = round_number + 1
             calls = response.message.tool_calls[: self._max_tool_calls]
             if not calls:
                 return self._answer(
@@ -234,7 +235,7 @@ class AgentLoop:
             )
             if await self._run_tools(session, calls, conversation, sources, progress, trace):
                 if progress.repair_used:
-                    return self._repair_exhausted(session)
+                    return self._repair_exhausted(session, progress)
                 progress.repair_used = True
                 conversation.append(ChatMessage(role=ChatRole.USER, content=REPAIR_INSTRUCTION))
             if progress.escalated:
@@ -247,7 +248,7 @@ class AgentLoop:
                     tokens_out=progress.tokens_out,
                     tools_called=tuple(progress.called),
                 )
-        return self._step_limit(session)
+        return self._step_limit(session, progress)
 
     def _budget_block(
         self,
@@ -266,22 +267,24 @@ class AgentLoop:
             events=("budget:tokens",),
         )
 
-    def _repair_exhausted(self, session: Session) -> TurnResult:
+    def _repair_exhausted(self, session: Session, progress: _Progress) -> TurnResult:
         return self._escalate(
             session,
             HandoffReason.TECHNICAL_FAILURE,
             "tool arguments still invalid after one repair",
             outcome=Outcome.ERROR,
             events=("tool_repair_failed",),
+            progress=progress,
         )
 
-    def _step_limit(self, session: Session) -> TurnResult:
+    def _step_limit(self, session: Session, progress: _Progress) -> TurnResult:
         return self._escalate(
             session,
             HandoffReason.UNRESOLVED,
             "step limit reached",
             outcome=Outcome.ESCALATED,
             events=("step_limit",),
+            progress=progress,
         )
 
     async def _complete(
@@ -411,10 +414,20 @@ class AgentLoop:
         reply: str = FALLBACK_REPLY,
         outcome: Outcome,
         events: tuple[str, ...] = (),
+        progress: _Progress | None = None,
     ) -> TurnResult:
         if session is not None:
             self._handoff(session.session_hash, reason, summary)
-        return TurnResult(reply=reply, outcome=outcome, guard_events=events)
+        return TurnResult(
+            reply=reply,
+            outcome=outcome,
+            llm_calls=progress.rounds if progress is not None else 0,
+            tool_rounds=progress.rounds if progress is not None else 0,
+            guard_events=events,
+            tokens_in=progress.tokens_in if progress is not None else 0,
+            tokens_out=progress.tokens_out if progress is not None else 0,
+            tools_called=tuple(progress.called) if progress is not None else (),
+        )
 
     def _handoff(self, session_hash: str, reason: HandoffReason, summary: str) -> None:
         try:
@@ -464,3 +477,4 @@ class _Progress:
     called: list[str] = field(default_factory=list)
     repair_used: bool = False
     escalated: bool = False
+    rounds: int = 0
