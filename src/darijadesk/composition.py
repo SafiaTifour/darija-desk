@@ -17,6 +17,7 @@ from darijadesk.adapters.storage.repositories import (
     SqlHandoffRepository,
     SqlMessageRepository,
     SqlOrderRepository,
+    SqlProcessedUpdateRepository,
     SqlProductRepository,
     SqlSessionRepository,
     SqlShopRepository,
@@ -26,7 +27,7 @@ from darijadesk.agent.loop import AgentLoop
 from darijadesk.agent.service import ChatService
 from darijadesk.clock import SystemClock
 from darijadesk.config import Settings
-from darijadesk.domain.ports import Clock, FlagRepository
+from darijadesk.domain.ports import Clock, FlagRepository, ProcessedUpdateRepository
 from darijadesk.observability.cost import CostCalculator, load_pricing
 from darijadesk.security.budget import BudgetGuard
 from darijadesk.security.ratelimit import RateLimiter
@@ -41,6 +42,7 @@ class Runtime:
     chat: ChatService
     sessions: SessionService
     flags: FlagRepository
+    updates: ProcessedUpdateRepository
 
 
 def build_runtime(settings: Settings) -> Runtime:
@@ -66,7 +68,12 @@ def build_runtime(settings: Settings) -> Runtime:
         messages=SqlMessageRepository(database),
         clock=clock,
     )
-    return Runtime(chat=chat, sessions=session_service, flags=SqlFlagRepository(database))
+    return Runtime(
+        chat=chat,
+        sessions=session_service,
+        flags=SqlFlagRepository(database),
+        updates=SqlProcessedUpdateRepository(database),
+    )
 
 
 def _build_loop(database: Database, settings: Settings, clock: Clock) -> AgentLoop:

@@ -24,3 +24,4 @@ All notable changes to this project are documented here. The format follows
 - A chat service that loads the session, counts the daily message, serializes turns per user and stores the redacted exchange.
 - A keyed HTTP API (`POST /chat`, open `/healthz`, admin kill and resume).
 - A `serve` command that assembles the runtime (database, agent, guards, providers) and runs the API with uvicorn.
+- A Telegram channel: private chats only, `/start`, `/help`, `/verify` and `/logout`, fixed replies for non-text and group messages, ignored edited updates, update-id dedupe and a `bot` polling command.

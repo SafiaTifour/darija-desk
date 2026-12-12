@@ -192,3 +192,10 @@ class MaintenanceRepository(Protocol):
 
     def purge_before(self, cutoff: datetime) -> PurgeReport:
         """Delete messages, traces, handoffs, sessions and dedupe rows older than cutoff."""
+
+
+class ProcessedUpdateRepository(Protocol):
+    """Idempotency guard for channel retries."""
+
+    def mark_once(self, update_id: int, now: datetime) -> bool:
+        """Record the update and return whether this is the first time."""

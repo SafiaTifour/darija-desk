@@ -635,3 +635,18 @@ class SqlMaintenanceRepository:
             sessions=max(0, sessions),
             processed_updates=max(0, updates),
         )
+
+
+class SqlProcessedUpdateRepository:
+    """Channel update ids already handled; the primary key is the guarantee."""
+
+    def __init__(self, database: Database) -> None:
+        self._db = database
+
+    def mark_once(self, update_id: int, now: datetime) -> bool:
+        with self._db.transaction() as connection:
+            cursor = connection.execute(
+                "INSERT OR IGNORE INTO processed_updates (update_id, created_at) VALUES (?, ?)",
+                (update_id, now.isoformat()),
+            )
+        return cursor.rowcount == 1
