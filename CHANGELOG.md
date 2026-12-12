@@ -23,3 +23,4 @@ All notable changes to this project are documented here. The format follows
 - Operator CLI commands `kill` and `resume` for the switch, and `purge --days N` for retention cleanup of messages, traces, handoffs and sessions.
 - A chat service that loads the session, counts the daily message, serializes turns per user and stores the redacted exchange.
 - A keyed HTTP API (`POST /chat`, open `/healthz`, admin kill and resume).
+- A `serve` command that assembles the runtime (database, agent, guards, providers) and runs the API with uvicorn.

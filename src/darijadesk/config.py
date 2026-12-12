@@ -25,6 +25,8 @@ class Settings(BaseSettings):
     telegram_bot_token: SecretStr = SecretStr("")
     http_api_key: SecretStr = SecretStr("")
     admin_api_key: SecretStr = SecretStr("")
+    http_host: str = "127.0.0.1"
+    http_port: int = Field(default=8000, ge=1, le=65535)
 
     session_hash_secret: SecretStr = SecretStr("dev-only-change-me")
     session_ttl_minutes: int = Field(default=30, ge=1)
