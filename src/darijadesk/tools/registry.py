@@ -13,6 +13,7 @@ from darijadesk.domain.models import FrozenModel, Session
 from darijadesk.domain.ports import (
     Clock,
     DeliveryRepository,
+    FaqRepository,
     HandoffRepository,
     OrderRepository,
     ProductRepository,
@@ -24,6 +25,7 @@ from darijadesk.tools.delivery import build_delivery_tool
 from darijadesk.tools.handoff import HANDOFFS_PER_HOUR, build_handoff_tool
 from darijadesk.tools.orders import build_order_status_tool
 from darijadesk.tools.policy import build_policy_tool
+from darijadesk.tools.shop_info import build_shop_info_tool
 
 GENERIC_FAILURE = "The tool could not complete this request."
 
@@ -96,6 +98,7 @@ def build_registry(
     *,
     products: ProductRepository,
     delivery: DeliveryRepository,
+    faq: FaqRepository,
     shop: ShopRepository,
     orders: OrderRepository,
     handoffs: HandoffRepository,
@@ -109,6 +112,7 @@ def build_registry(
             build_search_products_tool(products),
             build_delivery_tool(delivery),
             build_policy_tool(shop),
+            build_shop_info_tool(faq),
             build_order_status_tool(orders),
             build_handoff_tool(handoffs, clock, limit=handoff_limit),
         ],

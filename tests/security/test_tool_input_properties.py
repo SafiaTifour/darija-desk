@@ -12,6 +12,7 @@ from hypothesis import strategies as st
 from darijadesk.adapters.storage.db import Database
 from darijadesk.adapters.storage.repositories import (
     SqlDeliveryRepository,
+    SqlFaqRepository,
     SqlHandoffRepository,
     SqlOrderRepository,
     SqlProductRepository,
@@ -27,6 +28,7 @@ def registry(seeded: Database, clock: MutableClock) -> ToolRegistry:
     return build_registry(
         products=SqlProductRepository(seeded),
         delivery=SqlDeliveryRepository(seeded),
+        faq=SqlFaqRepository(seeded),
         shop=SqlShopRepository(seeded),
         orders=SqlOrderRepository(seeded),
         handoffs=SqlHandoffRepository(seeded),

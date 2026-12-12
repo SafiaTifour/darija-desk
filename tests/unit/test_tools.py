@@ -7,6 +7,7 @@ import pytest
 from darijadesk.adapters.storage.db import Database
 from darijadesk.adapters.storage.repositories import (
     SqlDeliveryRepository,
+    SqlFaqRepository,
     SqlHandoffRepository,
     SqlOrderRepository,
     SqlProductRepository,
@@ -23,6 +24,7 @@ def registry(seeded: Database, clock: MutableClock) -> ToolRegistry:
     return build_registry(
         products=SqlProductRepository(seeded),
         delivery=SqlDeliveryRepository(seeded),
+        faq=SqlFaqRepository(seeded),
         shop=SqlShopRepository(seeded),
         orders=SqlOrderRepository(seeded),
         handoffs=SqlHandoffRepository(seeded),
@@ -175,6 +177,7 @@ def test_tool_schemas_are_closed_world(registry: ToolRegistry) -> None:
         "search_products",
         "get_delivery_info",
         "get_policy",
+        "get_shop_info",
         "escalate_to_human",
     }
     for schema in schemas:
