@@ -14,6 +14,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Catalogue search resolves French category words (`accessoires`, `vêtements`, `téléphones`) in the query and in the tool arguments, so a listing request reads the pack instead of answering "not found".
+- The output guard compares money amounts after normalizing digit separators, so a policy threshold written `10 000 DZD` grounds a reply written `10000 DZD`.
+- A turn that exhausts the tool-argument repair or the tool-round limit records its model calls, tokens and cost instead of zeros.
 - A successful `escalate_to_human` ends the turn with a fixed handoff notice instead of a second model call that could return an empty reply.
 - An empty model answer now returns the fallback reply and opens a technical handoff instead of sending an empty message.
 - The OpenAI client keeps one retry policy: its SDK retry loop is disabled, so a throttled or stalled call is bounded by the resilient client and its Retry-After handling.
