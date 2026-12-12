@@ -39,6 +39,7 @@ class Settings(BaseSettings):
     shop_pack_dir: Path = Path("shops/sample-electronics")
     cache_dir: Path = Path("evals/cache/llm")
     results_dir: Path = Path("evals/results")
+    pricing_path: Path = Path("config/pricing.yaml")
 
     @property
     def is_dev_secret(self) -> bool:
