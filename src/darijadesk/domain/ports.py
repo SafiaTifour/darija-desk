@@ -18,6 +18,7 @@ from darijadesk.domain.models import (
     MessageRole,
     Order,
     Product,
+    PurgeReport,
     Session,
     Turn,
 )
@@ -184,3 +185,10 @@ class TurnRepository(Protocol):
 
     def recent(self, limit: int = 50) -> Sequence[Turn]:
         """Return the most recent turns, newest first."""
+
+
+class MaintenanceRepository(Protocol):
+    """Retention cleanup of personal data."""
+
+    def purge_before(self, cutoff: datetime) -> PurgeReport:
+        """Delete messages, traces, handoffs, sessions and dedupe rows older than cutoff."""

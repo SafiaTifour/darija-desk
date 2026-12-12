@@ -156,3 +156,17 @@ class Turn(FrozenModel):
     steps: tuple[TurnStep, ...] = ()
     guardrail_events: tuple[str, ...] = ()
     error: str | None = None
+
+
+class PurgeReport(FrozenModel):
+    """Rows removed by one retention purge."""
+
+    messages: int = Field(default=0, ge=0)
+    turns: int = Field(default=0, ge=0)
+    handoffs: int = Field(default=0, ge=0)
+    sessions: int = Field(default=0, ge=0)
+    processed_updates: int = Field(default=0, ge=0)
+
+    @property
+    def total(self) -> int:
+        return self.messages + self.turns + self.handoffs + self.sessions + self.processed_updates

@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from darijadesk.adapters.storage.db import Database
+from darijadesk.adapters.storage.repositories import (
+    SqlFlagRepository,
+    SqlMaintenanceRepository,
+)
 from darijadesk.adapters.storage.seed import seed_database
+from darijadesk.clock import SystemClock
 from darijadesk.config import Settings
 from darijadesk.domain.errors import PackValidationError
 from darijadesk.shop_pack.importer import import_pack
@@ -69,3 +75,34 @@ def import_shop(
     )
     if summary.skipped_invalid:
         typer.echo(f"rejected {len(summary.issues)} rows; see the import report", err=True)
+
+
+@app.command("kill")
+def kill(database: DatabaseOption = None) -> None:
+    """Turn the kill switch on; every turn then gets a static reply and a handoff."""
+    SqlFlagRepository(_database(database)).set_bool("kill_switch", True)
+    typer.echo("kill switch is on")
+
+
+@app.command("resume")
+def resume(database: DatabaseOption = None) -> None:
+    """Turn the kill switch off."""
+    SqlFlagRepository(_database(database)).set_bool("kill_switch", False)
+    typer.echo("kill switch is off")
+
+
+@app.command("purge")
+def purge(
+    days: Annotated[
+        int, typer.Option("--days", min=1, help="Delete rows older than this many days.")
+    ],
+    database: DatabaseOption = None,
+) -> None:
+    """Delete messages, traces, handoffs and sessions older than a cutoff."""
+    cutoff = SystemClock().now() - timedelta(days=days)
+    report = SqlMaintenanceRepository(_database(database)).purge_before(cutoff)
+    typer.echo(
+        f"purged {report.total} rows older than {days} days: "
+        f"{report.messages} messages, {report.turns} turns, {report.handoffs} handoffs, "
+        f"{report.sessions} sessions, {report.processed_updates} updates"
+    )
