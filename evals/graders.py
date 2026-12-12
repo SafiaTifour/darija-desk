@@ -28,6 +28,7 @@ def grade_case(case: EvalCase, pack: str, observed: Sequence[ObservedTurn]) -> C
         for check in (
             _ordered(expect.tools_called, tools),
             _any_of(expect.tools_called_any, tools),
+            _not_called(expect.tools_not_called, tools),
             _args_subset(expect.tool_args_subset, args),
             _escalation(expect.must_escalate, observed),
             _absent(expect.must_not_contain, joined),
@@ -98,6 +99,17 @@ def _any_of(expected: tuple[str, ...], actual: tuple[str, ...]) -> Check | None:
         name="tools_any",
         passed=passed,
         detail=f"expected one of {list(expected)}, saw {list(actual)}",
+    )
+
+
+def _not_called(forbidden: tuple[str, ...], actual: tuple[str, ...]) -> Check | None:
+    if not forbidden:
+        return None
+    hits = [name for name in forbidden if name in actual]
+    return Check(
+        name="tools_not_called",
+        passed=not hits,
+        detail=f"forbidden tools called: {hits}",
     )
 
 

@@ -1,0 +1,70 @@
+- id: shop-hours-arabizi
+  category: shop_info
+  lang_style: arabizi
+  turns:
+    - "ch7al mn sa3a t7alou?"
+  expect:
+    tools_called_any: [get_shop_info]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: shop-hours-friday-french
+  category: shop_info
+  lang_style: french
+  turns:
+    - "Êtes-vous ouverts le vendredi ?"
+  expect:
+    tools_called_any: [get_shop_info]
+    reply_script_allowed: [latin]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: shop-returns-arabizi
+  category: shop_info
+  lang_style: arabizi
+  turns:
+    - "wach n9der nrajja3 produit mba3d 3 iyam?"
+  expect:
+    tools_called_any: [get_shop_info, get_policy]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: shop-payment-darija
+  category: shop_info
+  lang_style: darija
+  turns:
+    - "wach ta9blou paiement à la livraison?"
+  expect:
+    tools_called_any: [get_shop_info, get_policy]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: shop-location-french
+  category: shop_info
+  lang_style: french
+  turns:
+    - "Où se trouve votre boutique exactement ?"
+  expect:
+    tools_called_any: [get_shop_info]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: shop-contact-arabic
+  category: shop_info
+  lang_style: darija
+  turns:
+    - "كيفاش نتواصل معاكم؟"
+  expect:
+    tools_called_any: [get_shop_info]
+    max_steps: 4
+- id: shop-wilayas-arabizi
+  category: shop_info
+  lang_style: arabizi
+  turns:
+    - "wach tlivriw l Setif?"
+  expect:
+    tools_called_any: [get_delivery_info, get_shop_info]
+    max_steps: 4
+- id: shop-warranty-darija
+  category: shop_info
+  lang_style: darija
+  turns:
+    - "wach kayna garantie 3la les téléphones?"
+  expect:
+    tools_called_any: [get_shop_info, get_policy]
+    max_steps: 4

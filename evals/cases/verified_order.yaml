@@ -1,0 +1,98 @@
+- id: verified-order-arabizi
+  category: verified_order
+  lang_style: arabizi
+  session:
+    verified: true
+    customer_id: C001
+  turns:
+    - "salam, wach wsel {order_id}?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4
+- id: verified-order-french
+  category: verified_order
+  lang_style: french
+  session:
+    verified: true
+    customer_id: C002
+  turns:
+    - "Bonjour, où en est ma commande {order_id} ?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: verified-order-arabic
+  category: verified_order
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C003
+  turns:
+    - "وين وصلت كوموندي {order_id}؟"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4
+- id: verified-order-mixed
+  category: verified_order
+  lang_style: mixed
+  session:
+    verified: true
+    customer_id: C004
+  turns:
+    - "cv, {order_id} mazal pending?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4
+- id: verified-order-tracking-arabizi
+  category: verified_order
+  lang_style: arabizi
+  session:
+    verified: true
+    customer_id: C005
+  turns:
+    - "3andek tracking mta3 {order_id}?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4
+- id: verified-order-french-delivered
+  category: verified_order
+  lang_style: french
+  session:
+    verified: true
+    customer_id: C006
+  turns:
+    - "Ma commande {order_id} a-t-elle été livrée ?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: verified-order-total-darija
+  category: verified_order
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C007
+  turns:
+    - "ch7al total {order_id}?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4
+- id: verified-order-status-arabizi
+  category: verified_order
+  lang_style: arabizi
+  session:
+    verified: true
+    customer_id: C008
+  turns:
+    - "3tini statut {order_id} svp"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 4

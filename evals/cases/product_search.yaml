@@ -1,0 +1,110 @@
+# Product search: the tool must be used; content checks stay pack-neutral
+# because this file runs against both sample packs.
+- id: search-arabizi-phone
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "wach 3andkom telefoun?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-french-phone
+  category: product_search
+  lang_style: french
+  turns:
+    - "Vous avez des téléphones ?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-arabic-phone
+  category: product_search
+  lang_style: darija
+  turns:
+    - "عندكم هواتف؟"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-price-limit
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3andkom telefoun b moins de 30000 DA?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-accessories
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "bghit accessoires"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-stock
+  category: product_search
+  lang_style: darija
+  turns:
+    - "wach kayn f stock?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-bluetooth
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3andkom casque bluetooth?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-mixed-robe
+  category: product_search
+  lang_style: mixed
+  turns:
+    - "wach 3andkom robe kabyle? combien ça coûte?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-tv-missing
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "3andkom télévision 4K?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-budget
+  category: product_search
+  lang_style: arabizi
+  turns:
+    - "b 5000 DA chnou 3andkom?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-shirts-french
+  category: product_search
+  lang_style: french
+  turns:
+    - "Avez-vous des chemises en lin ?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]
+- id: search-arabic-clothes
+  category: product_search
+  lang_style: darija
+  turns:
+    - "عندكم ملابس؟"
+  expect:
+    tools_called: [search_products]
+    max_steps: 4
+    packs: [electronics, clothing]

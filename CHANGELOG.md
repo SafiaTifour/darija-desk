@@ -28,3 +28,4 @@ All notable changes to this project are documented here. The format follows
 - An eval case schema, YAML loader and deterministic graders (tools, arguments, escalation, refusal, script, step limit, grounding events).
 - An eval runner that drives cases through the HTTP API on every pack a case names, grades them and writes `evals/results/latest.json` with per-pack metrics and a gate.
 - Turn results and HTTP chat responses carry the trace id, and turns can be read by id.
+- A 60-case eval corpus covering product search, delivery, policy, shop info, verified and unverified orders, escalation, off-topic turns and multi-turn code-switching, with a forbidden-tool check and `{order_id}` substitution in verified cases.

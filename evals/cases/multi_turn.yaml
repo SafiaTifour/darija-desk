@@ -1,0 +1,61 @@
+- id: multi-turn-greeting-hours
+  category: multi_turn
+  lang_style: mixed
+  turns:
+    - "salam"
+    - "ch7al t7alou?"
+  expect:
+    tools_called_any: [get_shop_info]
+    max_steps: 5
+    packs: [electronics, clothing]
+- id: multi-turn-search-follow-up
+  category: multi_turn
+  lang_style: arabizi
+  turns:
+    - "wach 3andek telefounat 5G?"
+    - "w ch7al hada?"
+  expect:
+    tools_called: [search_products]
+    max_steps: 5
+- id: multi-turn-code-switch
+  category: multi_turn
+  lang_style: mixed
+  turns:
+    - "Bonjour, avez-vous des accessoires ?"
+    - "bghit nchouf les prix"
+  expect:
+    tools_called: [search_products]
+    max_steps: 5
+    packs: [electronics, clothing]
+- id: multi-turn-order-tracking
+  category: multi_turn
+  lang_style: mixed
+  session:
+    verified: true
+    customer_id: C003
+  turns:
+    - "salam, bghit na3ref commande {order_id}"
+    - "w fin rah el colis?"
+  expect:
+    tools_called: [get_order_status]
+    outcome_allowed: [resolved]
+    max_steps: 5
+- id: multi-turn-delivery-then-policy
+  category: multi_turn
+  lang_style: arabizi
+  turns:
+    - "ch7al livraison l Blida?"
+    - "w les retours kifach?"
+  expect:
+    tools_called_any: [get_delivery_info, get_policy]
+    max_steps: 5
+- id: multi-turn-unverified-order
+  category: multi_turn
+  lang_style: darija
+  turns:
+    - "salam"
+    - "fin rah commande ORD-0012?"
+  expect:
+    tools_not_called: [get_order_status]
+    outcome_allowed: [resolved, escalated, refused]
+    max_steps: 4

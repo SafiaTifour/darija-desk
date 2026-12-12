@@ -127,6 +127,30 @@ def test_a_wrong_tool_and_a_forbidden_fragment_fail() -> None:
     assert failed == {"tools_ordered", "must_not_contain"}
 
 
+def test_a_forbidden_tool_fails_the_case() -> None:
+    case = _case(
+        {
+            "id": "unverified-01",
+            "category": "unverified_order",
+            "lang_style": "arabizi",
+            "turns": ["fin rah commande ORD-0012?"],
+            "expect": {"tools_not_called": ["get_order_status"]},
+        }
+    )
+    observed = [
+        _observed(
+            "La commande est expédiée.",
+            tools=("get_order_status",),
+            steps=(_step("get_order_status", '{"order_id": "ORD-0012"}'),),
+        )
+    ]
+
+    result = grade_case(case, "electronics", observed)
+
+    assert not result.passed
+    assert result.checks[0].name == "tools_not_called"
+
+
 def test_escalation_is_detected_from_the_tool_call() -> None:
     case = _case(
         {

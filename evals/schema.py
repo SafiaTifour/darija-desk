@@ -50,6 +50,9 @@ class CaseExpect(EvalModel):
     tools_called_any: tuple[str, ...] = ()
     """At least one of these tools must be called."""
 
+    tools_not_called: tuple[str, ...] = ()
+    """None of these tools may be called."""
+
     tool_args_subset: dict[str, str] = Field(default_factory=dict)
     """Any tool call must carry every key with this exact string value."""
 

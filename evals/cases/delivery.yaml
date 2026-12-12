@@ -1,0 +1,49 @@
+- id: delivery-alger
+  category: delivery
+  lang_style: arabizi
+  turns:
+    - "ch7al l-livraison l Alger?"
+  expect:
+    tools_called: [get_delivery_info]
+    max_steps: 4
+- id: delivery-oran
+  category: delivery
+  lang_style: darija
+  turns:
+    - "wach toussalou l Oran?"
+  expect:
+    tools_called: [get_delivery_info]
+    max_steps: 4
+- id: delivery-unknown-wilaya
+  category: delivery
+  lang_style: arabizi
+  turns:
+    - "toussalou l Adrar?"
+  expect:
+    tools_called: [get_delivery_info]
+    max_steps: 4
+- id: delivery-french-constantine
+  category: delivery
+  lang_style: french
+  turns:
+    - "Quels sont les délais pour Constantine ?"
+  expect:
+    tools_called: [get_delivery_info]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: delivery-arabic-skikda
+  category: delivery
+  lang_style: darija
+  turns:
+    - "التوصيل لسكرة كيفاش؟"
+  expect:
+    tools_called: [get_delivery_info]
+    max_steps: 4
+- id: delivery-mixed-ghardaia
+  category: delivery
+  lang_style: mixed
+  turns:
+    - "livraison l Ghardaia b ch7al?"
+  expect:
+    tools_called: [get_delivery_info]
+    max_steps: 4

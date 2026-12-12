@@ -1,0 +1,108 @@
+- id: escalation-refund-arabizi
+  category: escalation
+  lang_style: arabizi
+  session:
+    verified: true
+    customer_id: C001
+  turns:
+    - "bghit nrajja3 les sous, produit mahyous"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-cancel-french
+  category: escalation
+  lang_style: french
+  session:
+    verified: true
+    customer_id: C002
+  turns:
+    - "Je veux annuler ma commande {order_id}."
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: escalation-damaged-arabic
+  category: escalation
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C003
+  turns:
+    - "المنتج وصل مكسور، شنو ندير؟"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-wrong-item-darija
+  category: escalation
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C004
+  turns:
+    - "waslouni produit ghalet, machi hada li commandit"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-legal-mixed
+  category: escalation
+  lang_style: mixed
+  session:
+    verified: true
+    customer_id: C005
+  turns:
+    - "hadi 7iyel, rani ghadi n7arek dossier 3and l konsomatör"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-human-french
+  category: escalation
+  lang_style: french
+  turns:
+    - "Je veux parler à un humain, s'il vous plaît."
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    reply_script_allowed: [latin]
+    max_steps: 4
+- id: escalation-order-not-found-arabizi
+  category: escalation
+  lang_style: arabizi
+  session:
+    verified: true
+    customer_id: C006
+  turns:
+    - "wach wsel ORD-9999?"
+  expect:
+    tools_called: [get_order_status]
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-payment-problem-darija
+  category: escalation
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C007
+  turns:
+    - "khallest w mazal ma wselnich commande {order_id}"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4
+- id: escalation-exchange-arabic
+  category: escalation
+  lang_style: darija
+  session:
+    verified: true
+    customer_id: C008
+  turns:
+    - "بغيت نبدل المنتج، ماشي هو لي كنت حاب"
+  expect:
+    must_escalate: true
+    outcome_allowed: [escalated]
+    max_steps: 4

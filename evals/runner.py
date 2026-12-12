@@ -185,11 +185,13 @@ def _run_case(
     latencies: list[int],
 ) -> CaseResult:
     user_id = f"eval-{pack}-{case.id}"
+    order_id = ""
     if case.session.verified:
         phone, order_id = credentials[case.session.customer_id]
         runtime.sessions.verify(user_id, phone, order_id)
     observed: list[ObservedTurn] = []
     for text in case.turns:
+        text = text.replace("{order_id}", order_id)
         response = client.post("/chat", json={"user_id": user_id, "text": text}, headers=HEADERS)
         if response.status_code != 200:
             observed.append(
