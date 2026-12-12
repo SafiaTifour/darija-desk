@@ -25,3 +25,4 @@ All notable changes to this project are documented here. The format follows
 - A keyed HTTP API (`POST /chat`, open `/healthz`, admin kill and resume).
 - A `serve` command that assembles the runtime (database, agent, guards, providers) and runs the API with uvicorn.
 - A Telegram channel: private chats only, `/start`, `/help`, `/verify` and `/logout`, fixed replies for non-text and group messages, ignored edited updates, update-id dedupe and a `bot` polling command.
+- An eval case schema, YAML loader and deterministic graders (tools, arguments, escalation, refusal, script, step limit, grounding events).

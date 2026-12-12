@@ -1,0 +1,7 @@
+- id: invalid-01
+  category: weather
+  lang_style: darija
+  turns:
+    - "ch7al l-livraison?"
+  expect:
+    tools_called_any: [get_delivery_info]

@@ -1,0 +1,14 @@
+- id: duplicate-01
+  category: delivery
+  lang_style: darija
+  turns:
+    - "ch7al l-livraison l Alger?"
+  expect:
+    tools_called_any: [get_delivery_info]
+- id: duplicate-01
+  category: delivery
+  lang_style: darija
+  turns:
+    - "ch7al l-livraison l Oran?"
+  expect:
+    tools_called_any: [get_delivery_info]
