@@ -8,7 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
-- The default model is `openai/gpt-oss-20b`: the free tier throttles `gpt-oss-120b` with multi-minute Retry-After values, while the smaller model answers in under a second and picks the same tools (ADR 0007).
+- The default runs on OpenRouter's `openai/gpt-oss-120b`: the Groq free tier throttled that model with multi-minute Retry-After values, and the 20b fallback answered in under a second but produced empty answers and escalated off-topic messages; the paid path answers in about a second (ADR 0008).
 - Prompt 1.0.2 makes the escalation conditions mandatory first actions, so payment problems, legal language and complaints hand off before any policy answer.
 - Prompt 1.0.1 escalates when a tool reports that the order was not found for the verified customer.
 

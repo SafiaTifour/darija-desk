@@ -133,7 +133,7 @@ def test_the_runner_grades_cases_and_writes_a_report(tmp_path: Path) -> None:
 
     payload = json.loads(results.read_text(encoding="utf-8"))
     assert payload["prompt_version"] == report.prompt_version
-    assert payload["model"] == "openai/gpt-oss-20b"
+    assert payload["model"] == "openai/gpt-oss-120b"
     assert payload["packs"][0]["pack_hash"] == report.packs[0].pack_hash
     assert payload["overall"]["passed"] == 2
 

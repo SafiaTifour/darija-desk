@@ -1,6 +1,6 @@
 # 0007: default model switched to gpt-oss-20b after 120b throttling
 
-Status: accepted (2026-12-12), supersedes the model line of ADR 0005
+Status: superseded by ADR 0008 (2026-12-12); it superseded the model line of ADR 0005
 
 ## Context
 
