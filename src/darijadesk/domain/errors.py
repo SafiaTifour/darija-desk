@@ -51,6 +51,14 @@ class ToolExecutionError(DarijaDeskError):
     """A tool could not complete its work."""
 
 
+class PackValidationError(DarijaDeskError):
+    """A shop pack failed validation and was not imported."""
+
+    def __init__(self, issues: list[str]) -> None:
+        super().__init__("shop pack validation failed")
+        self.issues = issues
+
+
 class ToolInputError(ToolExecutionError):
     """Tool arguments failed validation."""
 

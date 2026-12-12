@@ -7,6 +7,8 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PACK_DIR = REPO_ROOT / "shops" / "sample-electronics"
+CLOTHING_PACK_DIR = REPO_ROOT / "shops" / "sample-clothing"
+POISONED_PACK_DIR = REPO_ROOT / "tests" / "fixtures" / "poisoned-pack"
 FIXED_NOW = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
 
 

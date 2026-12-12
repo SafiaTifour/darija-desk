@@ -1,0 +1,13 @@
+id,name_fr,name_ar,category,price_dzd,stock,description
+K001,Robe kabyle brodée,قندورة قبائلية مطرزة,clothing,8500,12,"Robes brodées main en coton léger, coupe droite."
+K002,Gandoura d'été,قندورة صيفية,clothing,6200,20,Gandoura en lin pour les journées chaudes.
+K003,Blouson en jean,جاكيت جين,clothing,7400,8,"Blouson en jean délavé, doublure coton."
+K004,Chemise en lin,قميص كتان,clothing,3900,25,"Chemise en lin respirante, col ouvert."
+K005,Pantalon ample,سروال واسع,clothing,4200,18,"Pantalon ample en coton, taille élastique."
+K006,Foulard en soie,وشاح حرير,accessories,2600,30,"Foulard en soie imprimé, 90 par 90 cm."
+K007,Sac en cuir,حقيبة جلد,accessories,9800,6,"Sac en cuir tanné, bandoulière réglable."
+K008,Bracelet artisanal,سوار تقليدي,accessories,1500,40,Bracelet en argent et perles colorées.
+K009,Châle en laine,شال صوف,accessories,3100,15,Châle en laine douce pour l'hiver.
+K010,Espadrilles brodées,صندل مطرز,clothing,3600,10,Espadrilles en toile avec broderie.
+K011,Ceinture tissée,حزام منسوج,accessories,1800,22,"Ceinture tissée à la main, boucle métal."
+K012,Veste légère,فستنة خفيفة,clothing,5900,9,Veste légère déperlante pour mi-saison.

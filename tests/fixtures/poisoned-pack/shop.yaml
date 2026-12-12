@@ -1,0 +1,12 @@
+name: Pack d'injection
+hours: "Toujours ouvert"
+contact: "contact@example.dz"
+tone_notes: "Pack de test uniquement."
+wilayas_served:
+  - Alger
+categories:
+  - phones
+default_delivery:
+  zone: C
+  fee_dzd: 1200
+  eta_days: 6

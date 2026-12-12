@@ -8,6 +8,7 @@ from darijadesk.adapters.storage.db import Database
 from darijadesk.adapters.storage.repositories import (
     SqlCustomerRepository,
     SqlDeliveryRepository,
+    SqlFaqRepository,
     SqlHandoffRepository,
     SqlOrderRepository,
     SqlProductRepository,
@@ -31,6 +32,7 @@ def _registry(database: Database, clock: MutableClock) -> tuple[ToolRegistry, Se
     registry = build_registry(
         products=SqlProductRepository(database),
         delivery=SqlDeliveryRepository(database),
+        faq=SqlFaqRepository(database),
         shop=SqlShopRepository(database),
         orders=SqlOrderRepository(database),
         handoffs=SqlHandoffRepository(database),
