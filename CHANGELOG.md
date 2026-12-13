@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A session idle for more than the 30-minute TTL starts a new conversation: the per-conversation token budget resets instead of leaving a returning customer blocked.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added

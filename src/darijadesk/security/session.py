@@ -55,7 +55,7 @@ class SessionService:
         return hash_channel_id(channel_user_id, self._secret)
 
     def begin(self, channel_user_id: str) -> Session:
-        """Return the session for this message, expiring stale verifications."""
+        """Return the session for this message, expiring stale conversations."""
         now = self._clock.now()
         session_hash = self.session_hash(channel_user_id)
         session = self._sessions.get(session_hash)
@@ -71,13 +71,11 @@ class SessionService:
         if session.locked_until is not None and session.locked_until <= now:
             updates["locked_until"] = None
             updates["failed_verifications"] = 0
-        if (
-            session.verified_at is not None
-            and session.customer_id is not None
-            and now - session.last_seen > self._ttl
-        ):
+        if now - session.last_seen > self._ttl:
+            # An idle session is a new conversation; its token budget starts over.
             updates["customer_id"] = None
             updates["verified_at"] = None
+            updates["tokens_used"] = 0
         return session.model_copy(update=updates)
 
     def verify(self, channel_user_id: str, phone: str, order_id: str) -> bool:
