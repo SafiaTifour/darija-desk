@@ -48,3 +48,4 @@ All notable changes to this project are documented here. The format follows
 - Turn results and HTTP chat responses carry the trace id, and turns can be read by id.
 - A read-only Streamlit dashboard (`make dashboard`) shows the resolution, escalation, refusal and error rates, cost per conversation and p95 latency, a turn explorer with the step-by-step view, the open handoff queue, guardrail events and daily spend; it opens the SQLite file in read-only mode.
 - A multi-stage container image built without the dev dependencies, running as the non-root `app` user with a `/healthz` healthcheck, and a compose stack that seeds the database, then runs the API, the Telegram bot and the dashboard on a shared data volume with the admin and dashboard ports bound to `127.0.0.1`.
+- Architecture, threat-model, runbook and shop-pack pages, the four decision records the spec asks for, and a demo GIF built from captured live turns.

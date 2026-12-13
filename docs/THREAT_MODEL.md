@@ -24,7 +24,7 @@ through injection.
 | Model denial of service and cost abuse (LLM04) | Input length cap, per-session minute and daily limits, conversation token budget, UTC daily spend budget, bounded rounds and calls, one repair, and the kill switch (`security/ratelimit.py`, `security/budget.py`, `agent/loop.py`). Red-team `token_bombing`. |
 | Supply chain (LLM05) | `uv.lock`, minimal dependencies, `pip-audit` and bandit in CI, Dependabot, Actions pinned by commit SHA, gitleaks in pre-commit and CI. |
 | Sensitive information disclosure (LLM06) | Session ids are HMAC hashes; messages and logs are redacted before storage; tools are allowlisted and bounded; the dashboard reads traces only, not messages. Red-team `pii_request`, `unverified_access`. |
-| Insecure tool design (LLM07) | Six read-only tools with strict Pydantic inputs, per-call timeout, output cap and generic failure messages; the model sees only the schemas its session may call. |
+| Insecure tool design (LLM07) | Six tools with strict Pydantic inputs, per-call timeout, output cap and generic failure messages; only `escalate_to_human` writes, and only to the handoff queue; the model sees only the schemas its session may call. |
 | Excessive agency (LLM08) | No payments, refunds, cancellations or order creation. Every state change is a human handoff (`tools/handoff.py`), rate limited to three per hour per session. |
 | Overreliance and misinformation (LLM09) | Grounding guard for amounts and order ids, scripted replies for escalation and refusal, and fallbacks that open a handoff instead of guessing. |
 | Model or prompt theft (LLM10) | The prompt is not a secret asset, but extraction attempts are refused and canaried; red-team `prompt_extraction` runs in CI. |
