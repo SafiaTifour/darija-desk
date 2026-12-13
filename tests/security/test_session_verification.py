@@ -122,6 +122,20 @@ def test_logout_clears_verification(seeded: Database, clock: MutableClock) -> No
 
 
 @pytest.mark.security
+def test_an_idle_session_starts_a_new_token_budget(seeded: Database, clock: MutableClock) -> None:
+    sessions = SqlSessionRepository(seeded)
+    service = _service(seeded, clock)
+    sessions.save(service.begin("user-g").model_copy(update={"tokens_used": 15_000}))
+    sessions.save(service.begin("user-h").model_copy(update={"tokens_used": 15_000}))
+
+    clock.advance(minutes=20)
+    assert service.begin("user-g").tokens_used == 15_000
+
+    clock.advance(minutes=11)
+    assert service.begin("user-h").tokens_used == 0
+
+
+@pytest.mark.security
 def test_sessions_store_only_hashes(seeded: Database, clock: MutableClock) -> None:
     service = _service(seeded, clock)
     service.begin("raw-telegram-id")
