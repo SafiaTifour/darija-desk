@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- A multi-stage container image built without the dev dependencies, running as the non-root `app` user with a `/healthz` healthcheck, and a compose stack that seeds the database, then runs the API, the Telegram bot and the dashboard on a shared data volume with the admin and dashboard ports bound to `127.0.0.1`.
+- A manually triggered live-evals workflow that runs the eval and red-team suites against the real provider and uploads the results.
+- Architecture, threat-model, runbook and shop-pack pages, the four decision records the spec asks for, and a demo GIF built from captured live turns.
+- A portfolio README whose numbers are copied from `docs/RESULTS.md`.
+
+## [0.1.0] - 2026-12-13
+
 ### Changed
 
 - The default runs on OpenRouter's `openai/gpt-oss-120b`: the Groq free tier throttled that model with multi-minute Retry-After values, and the 20b fallback answered in under a second but produced empty answers and escalated off-topic messages; the paid path answers in about a second (ADR 0008).
@@ -47,5 +58,7 @@ All notable changes to this project are documented here. The format follows
 - An operator `report` command that writes `docs/RESULTS.md` from the eval, red-team and resilience runs.
 - Turn results and HTTP chat responses carry the trace id, and turns can be read by id.
 - A read-only Streamlit dashboard (`make dashboard`) shows the resolution, escalation, refusal and error rates, cost per conversation and p95 latency, a turn explorer with the step-by-step view, the open handoff queue, guardrail events and daily spend; it opens the SQLite file in read-only mode.
-- A multi-stage container image built without the dev dependencies, running as the non-root `app` user with a `/healthz` healthcheck, and a compose stack that seeds the database, then runs the API, the Telegram bot and the dashboard on a shared data volume with the admin and dashboard ports bound to `127.0.0.1`.
-- Architecture, threat-model, runbook and shop-pack pages, the four decision records the spec asks for, and a demo GIF built from captured live turns.
+
+[Unreleased]: https://github.com/SafiaTifour/darija-desk/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/SafiaTifour/darija-desk/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/SafiaTifour/darija-desk/releases/tag/v0.1.0
