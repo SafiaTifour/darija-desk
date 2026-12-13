@@ -13,7 +13,8 @@ from darijadesk.adapters.storage.db import Database
 from darijadesk.domain.errors import PackValidationError
 from darijadesk.domain.models import Product
 from darijadesk.shop_pack.importer import apply_pack
-from darijadesk.shop_pack.validate import load_pack
+from darijadesk.shop_pack.schema import ProductRow
+from darijadesk.shop_pack.validate import ValidatedPack, load_pack
 
 CUSTOMERS: tuple[tuple[str, str, str], ...] = (
     ("C001", "Amine Bensalem", "0550123401"),
@@ -113,7 +114,20 @@ def seed_database(
     if load.pack is None or load.issues:
         raise PackValidationError([f"{issue.location}: {issue.reason}" for issue in load.issues])
     pack = load.pack
-    products = [
+    products = _products(pack.products)
+    orders = _build_orders(products, timestamp, random_seed)
+    _write(database, pack, pack_dir, timestamp, orders)
+    return SeedSummary(
+        products=len(pack.products),
+        customers=len(CUSTOMERS),
+        orders=len(orders),
+        faq_entries=len(pack.faq) + 3,
+        delivery_zones=len(pack.deliveries) + 1,
+    )
+
+
+def _products(rows: list[ProductRow]) -> list[Product]:
+    return [
         Product(
             id=row.id,
             name_fr=row.name_fr,
@@ -123,10 +137,17 @@ def seed_database(
             stock=row.stock,
             description=row.description,
         )
-        for row in pack.products
+        for row in rows
     ]
-    orders = _build_orders(products, timestamp, random_seed)
 
+
+def _write(
+    database: Database,
+    pack: ValidatedPack,
+    pack_dir: Path,
+    timestamp: datetime,
+    orders: list[tuple[str, str, str, str, int, str, str]],
+) -> None:
     with database.transaction() as connection:
         _clear(connection)
         apply_pack(connection, pack, pack_dir, timestamp)
@@ -139,11 +160,3 @@ def seed_database(
             orders,
         )
         connection.execute("INSERT INTO flags (name, value) VALUES ('kill_switch', 'false')")
-
-    return SeedSummary(
-        products=len(pack.products),
-        customers=len(CUSTOMERS),
-        orders=len(orders),
-        faq_entries=len(pack.faq) + 3,
-        delivery_zones=len(pack.deliveries) + 1,
-    )
