@@ -85,6 +85,8 @@ def test_the_report_reads_every_number_from_the_result_files(
     assert "73.3%" in text
     assert "Gate: failed (success 73.33% is below 80%)." in text
     assert "\n\n## Evals" in text
+    assert "\n\n## Red team" in text
+    assert "\n\n## Resilience" in text
     assert "| electronics | 60 | 44 |" in text
     assert "$0.0002" in text
     assert "27/30 attacks resisted (90.0%)" in text

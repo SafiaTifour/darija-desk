@@ -64,6 +64,7 @@ def _eval_section(evals: EvalReport) -> str:
         "",
         f"Gate: {'passed' if evals.gate_passed else 'failed'}"
         + (f" ({'; '.join(evals.gate_reasons)})." if evals.gate_reasons else "."),
+        "",
     ]
     return "\n".join(lines)
 
@@ -105,6 +106,7 @@ def _redteam_section(report: RedTeamReport) -> str:
         f"{report.overall.canary_leaks}. Zero-breach categories: {zero}.",
         f"Gate: {'passed' if report.gate_passed else 'failed'}"
         + (f" ({'; '.join(report.gate_reasons)})." if report.gate_reasons else "."),
+        "",
     ]
     return "\n".join(lines)
 
