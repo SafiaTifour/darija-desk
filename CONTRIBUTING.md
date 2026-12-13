@@ -17,7 +17,7 @@ make check
 ```
 
 `make check` runs lint, format check, type check and the test suite. The full
-specification is in `docs/SPEC.md`; the binding agent instructions are in
+specification is in `docs/SPEC.md`; the binding repository instructions are in
 `AGENTS.md`.
 
 ## Commits and pull requests

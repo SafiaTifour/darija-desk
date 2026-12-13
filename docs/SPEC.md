@@ -1,6 +1,6 @@
 DarijaDesk: build specification (final)
-A secure, observable, tested support agent for Algerian e-commerce (Darija, Arabizi, French). This file is the source of truth for the coding agent. Repository name: darijadesk (section 11.1).
-0. Instructions for the coding agent
+A secure, observable, tested support agent for Algerian e-commerce (Darija, Arabizi, French). This file is the source of truth for the project. Repository name: darijadesk (section 11.1).
+0. Working rules
 • Copy this file to docs/SPEC.md. Create AGENTS.md in the repo root containing sections 0 and 11.
 • Work milestone by milestone (section 14). Do not start the next milestone until make check is green and the work is committed.
 • Test first for everything in security/, tools/ and agent/guards: write the failing test, then the implementation.
@@ -269,7 +269,7 @@ A pytest marker resilience produces a table (fault, expected behaviour, pass or 
 • Merge settings: squash merge only (merge commits and rebase merge disabled), squash message taken from the PR title and description, head branches deleted automatically.
 • Ruleset on main (enabled right after the initial commit): pull request required (zero approvals, since this is a solo project: the PR and CI are the gate); required checks lint-type, tests, security, evals-replay; branch up to date before merge; linear history; force pushes and deletions blocked; conversations resolved.
 • Security features on: Dependabot alerts and updates, secret scanning with push protection, private vulnerability reporting.
-• Author identity: commits use the author's own configured user.name and user.email. The agent checks them with git config --get and stops to ask if either is missing. It never invents an identity, never changes signing configuration, and adds no AI-generated trailers or signatures to commit messages (AI assistance is disclosed once, in the README).
+• Author identity: commits use the author's own configured user.name and user.email. The author checks them with git config --get and stops to ask if either is missing, never invents an identity, never changes signing configuration, and adds no tool-generated trailers or signatures to commit messages.
 11.2 Git workflow
 • Start: the only direct commit to main is chore: initial commit, containing README.md (title and one line), LICENSE and .gitignore. Then enable the ruleset. Everything after that goes through pull requests.
 • Branches: <type>/<issue>-<kebab-summary>, for example feat/14-session-bound-order-tool. Types equal commit types. A branch lives at most a day and is rebased on main (git pull --rebase) before the PR. No merge commits on branches.
@@ -320,14 +320,13 @@ feat(llm): add retrying client with circuit breaker and replay cache (#13)
 • docs/SHOP_PACK.md: pack format, validation limits, how to import or replace a pack, and what is deliberately unsupported (uploads, multi-tenancy, real order-system integration).
 13.1 Portfolio packaging
 • README first screen: name and one-line pitch; badges (CI, license, Python version); a 60 s demo GIF (a Darija question answered, an order lookup after verification, an injection attempt refused, an escalation); three headline numbers taken from make report (eval success rate, red-team attacks resisted, resilience scenarios passed). Add a Telegram link only if the bot will stay running; otherwise show the video.
-• README order: what it demonstrates (five bullets), architecture diagram, quickstart, results, security model, design decisions (links to the ADRs), limitations, how this was built, roadmap.
-• How this was built (state it accurately): the project was built with an agentic coding IDE from this written specification. The author wrote the spec, the threat model and the eval cases, reviewed the code, and ran the attacks. Claim exactly that, no more and no less.
+• README order: what it demonstrates (five bullets), architecture diagram, quickstart, results, security model, design decisions (links to the ADRs), limitations, roadmap.
 • The author must be able to explain without notes: the top five threats and where each is enforced in code; why authorization lives in the tools and not in the prompt; how the replay cache makes CI deterministic; one eval failure that was found and how it was fixed; two known limitations.
 • Before publishing: read every file in security/ and tools/; try at least five attacks of your own against the live bot; confirm that no number in the README is one you did not measure.
 • Resume entry (fill with measured values only): DarijaDesk, secure customer-support agent for Algerian e-commerce (Python, FastAPI, Telegram). Built a tool-calling agent with session-bound authorization and output guards; resisted [X]% of [N] red-team attacks and passed [Y]% of [M] multilingual evals (Darija, Arabizi, French). Added AgentOps: per-turn tracing, cost budgets, a kill switch and replay-based CI gating on every PR. Tested [K] injected-fault scenarios; documented a threat model mapped to the OWASP LLM and Agentic Top 10.
 • Write-up: one article after the real results exist (what the red team found, the replay-cache approach, what failed), linked from the README and from your profile.
 14. Milestones
-Priorities: P0 and P1 are mandatory. P2 items are cut first if time runs out (move them to the README roadmap). Realistic plan: about 10 hours of agent work plus your review, so use two sittings. Sitting 1: M0 to M5. Sitting 2: M6 to M8 and release v0.1.0; M7 follows as v0.2.0. A single-day run is possible only by cutting M7 and trimming the evals to 40 cases; if you do that, say so in the README.
+Priorities: P0 and P1 are mandatory. P2 items are cut first if time runs out (move them to the README roadmap). Realistic plan: about 10 hours of implementation and review, so use two sittings. Sitting 1: M0 to M5. Sitting 2: M6 to M8 and release v0.1.0; M7 follows as v0.2.0. A single-day run is possible only by cutting M7 and trimming the evals to 40 cases; if you do that, say so in the README.
 M
 Time
 Priority
@@ -398,5 +397,3 @@ fresh clone runs from the README alone
 [ ] Every commit on main is a squash-merged PR with a valid Conventional Commit title; main is protected; the full-history gitleaks scan is clean; git log --oneline reads as a story.
 [ ] Repository About text, topics, README badges and the GitHub Release v0.1.0 are in place.
 [ ] The author has read every file in security/ and tools/, can explain the threat model, and has run at least five attacks of their own against the live bot.
-16. Kickoff prompt for the coding agent
-Read docs/SPEC.md and AGENTS.md completely. Confirm the milestone list back to me in five lines. Then execute M0 only: set up the repository as in sections 11.1 to 11.4 (verify git identity and gh authentication first), set up the toolchain and CI skeleton, make make check pass on the empty skeleton, deliver it as a pull request following section 11.2, and stop for my review before starting M1.

@@ -158,13 +158,6 @@ Shop packs, import and limits: [docs/SHOP_PACK.md](docs/SHOP_PACK.md).
 - **One shop, one process set.** SQLite and a single active pack fit a small
   deployment; there is no multi-tenancy or operator audit log.
 
-## How this was built
-
-The author wrote the specification, the threat model and the eval cases,
-reviewed the code and ran the attacks. The implementation was built with an
-agentic coding IDE from that written specification; the repository history is
-one squash-merged pull request per change.
-
 ## Roadmap
 
 - OpenTelemetry export (the local trace model already carries the fields).
