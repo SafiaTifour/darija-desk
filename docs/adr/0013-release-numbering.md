@@ -18,8 +18,9 @@ as GitHub Releases once the repository is public:
 
 - `v0.1.0` on the M7 merge commit: the agent, guards, channels, evals,
   red-team suite and dashboard (everything a user of the agent needs).
-- `v0.2.0` on the M8 merge commit: the container image, compose stack,
-  documentation and public repository.
+- `v0.2.0` on the final M8 commit, the one that cuts the two changelog
+  sections: the container image, compose stack, documentation and public
+  repository.
 
 The dashboard is therefore the headline of `v0.1.0`, and `v0.2.0` follows it,
 which matches the intent of both lines while keeping the versions in order.
