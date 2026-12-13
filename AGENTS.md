@@ -1,10 +1,10 @@
-# Agent instructions
+# Repository instructions
 
 The source of truth is [docs/SPEC.md](docs/SPEC.md). This file reproduces sections
-0 and 11 of that document; they are binding for every agent working in this
+0 and 11 of that document; they are binding for everyone working in this
 repository.
 
-## 0. Instructions for the coding agent
+## 0. Working rules
 
 - Copy this file to docs/SPEC.md. Create AGENTS.md in the repo root containing sections 0 and 11.
 - Work milestone by milestone (section 14). Do not start the next milestone until make check is green and the work is committed.
@@ -32,7 +32,7 @@ repository.
 - Merge settings: squash merge only (merge commits and rebase merge disabled), squash message taken from the PR title and description, head branches deleted automatically.
 - Ruleset on main (enabled right after the initial commit): pull request required (zero approvals, since this is a solo project: the PR and CI are the gate); required checks lint-type, tests, security, evals-replay; branch up to date before merge; linear history; force pushes and deletions blocked; conversations resolved.
 - Security features on: Dependabot alerts and updates, secret scanning with push protection, private vulnerability reporting.
-- Author identity: commits use the author's own configured user.name and user.email. The agent checks them with git config --get and stops to ask if either is missing. It never invents an identity, never changes signing configuration, and adds no AI-generated trailers or signatures to commit messages (AI assistance is disclosed once, in the README).
+- Author identity: commits use the author's own configured user.name and user.email. The author checks them with git config --get and stops to ask if either is missing, never invents an identity, never changes signing configuration, and adds no tool-generated trailers or signatures to commit messages.
 
 ### 11.2 Git workflow
 
